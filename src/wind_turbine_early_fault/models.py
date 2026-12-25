@@ -65,9 +65,10 @@ def normal(
     others: bool = False,
     drop: tuple[str, ...] = (),
     random_split: bool = False,
+    targets: list[str] | None = None,
 ) -> pd.DataFrame:
     """The normal behaviour model: every sensor from the context, learned on the healthy year."""
-    targets = list(catalog.machine(farm, kind))
+    targets = targets or list(catalog.machine(farm, kind))
     base = context(hours, farm)
     base = base[[c for c in base if c.split("_")[0] not in drop]]
     known = _known(hours, farm)

@@ -4,33 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from wind_turbine_early_fault import catalog, judge, models
-
-
-@pytest.fixture
-def turbine(monkeypatch):
-    draw = np.random.default_rng(3)
-    hours = pd.date_range("2022-01-01 05:00", periods=24 * 230, freq="h", name="hour")
-    n = len(hours)
-    wind = 8 + 4 * np.sin(np.arange(n) / 37) + draw.normal(0, 1, n)
-    power = np.clip((wind - 3) / 9, 0, 1)
-    outside = 12 + 8 * np.sin(np.arange(n) / 24 * 2 * np.pi)
-    bearing = 25 + 0.5 * outside + 30 * power + draw.normal(0, 0.5, n)
-    bearing[-240:] += 12  # ten days before the end it runs hot
-    table = pd.DataFrame(
-        {
-            "wind_speed_3": wind,
-            "power_30": power,
-            "sensor_52": 14 * power,
-            "sensor_0": outside,
-            "sensor_14": bearing,
-        },
-        index=hours,
-    ).astype("float32")
-    table["train"] = np.arange(n) < 24 * 200
-    table["stopped"] = 0.0
-    monkeypatch.setattr(catalog, "machine", lambda farm, kind="all": ("sensor_14",))
-    return table
+from wind_turbine_early_fault import judge, models
 
 
 def test_the_normal_behaviour_model_sees_the_hot_bearing(turbine):
