@@ -1,0 +1,44 @@
+# Reads the 95 events from Zenodo once and keeps the hourly tables for the other workflows.
+name: Data
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        share: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache@v6
+        with:
+          path: data
+          key: care-${{ hashFiles('src/wind_turbine_early_fault/data.py') }}-${{ matrix.share }}
+      - run: uv sync --locked
+      - run: uv run --no-sync python evals/fetch.py --share ${{ matrix.share }}/4
+      - run: du -sh data
+      - uses: actions/upload-artifact@v7
+        with:
+          name: hourly-${{ matrix.share }}
+          path: data
+          retention-days: 1
+  keep:
+    needs: fetch
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: hourly-*
+          path: data
+          merge-multiple: true
+      - run: ls data/hourly | wc -l && du -sh data
+      - uses: actions/cache/save@v6
+        with:
+          path: data
+          key: care-${{ hashFiles('src/wind_turbine_early_fault/data.py') }}

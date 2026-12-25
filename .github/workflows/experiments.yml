@@ -1,0 +1,72 @@
+# The slow part, on GitHub's own machines, after data.yml has run once. Started by hand:
+#   gh workflow run experiments.yml -f part=tuning -f methods=threshold,normal -f shares=4
+name: Experiments
+on:
+  workflow_dispatch:
+    inputs:
+      part: {description: tuning or test, required: true}
+      methods: {description: "Methods of evals/score.py, separated by commas", required: true}
+      shares: {description: Into how many jobs it is split, default: "4"}
+      extra: {description: "More packages: foundation", default: ""}
+permissions:
+  contents: read
+env:
+  THREADS: 4
+jobs:
+  shares:
+    runs-on: ubuntu-24.04
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - id: list
+        env:
+          SHARES: ${{ inputs.shares }}
+        run: echo "list=$(seq -s, 1 "$SHARES" | sed 's/.*/[&]/')" >> "$GITHUB_OUTPUT"
+  score:
+    needs: shares
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        share: ${{ fromJSON(needs.shares.outputs.list) }}
+    env:
+      PART: ${{ inputs.part }}
+      METHODS: ${{ inputs.methods }}
+      SHARES: ${{ inputs.shares }}
+      EXTRA: ${{ inputs.extra }}
+      SHARE: ${{ matrix.share }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache/restore@v6
+        with:
+          path: data
+          key: care-${{ hashFiles('src/wind_turbine_early_fault/data.py') }}
+          fail-on-cache-miss: true
+      - run: uv sync --locked ${EXTRA:+--extra "$EXTRA"}
+      - run: uv run --no-sync python evals/score.py "$PART" "$METHODS" --share "$SHARE/$SHARES"
+        timeout-minutes: 335
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: scores-${{ matrix.share }}
+          path: cache
+          retention-days: 7
+  collect:
+    needs: score
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: scores-*
+          path: cache
+          merge-multiple: true
+      - run: du -sh cache; find cache -name '*.parquet' | wc -l
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scores
+          path: cache
+          retention-days: 30
