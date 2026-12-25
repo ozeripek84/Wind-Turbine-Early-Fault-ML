@@ -8,6 +8,7 @@ on:
       methods: {description: "Methods of evals/score.py, separated by commas", required: true}
       shares: {description: Into how many jobs it is split, default: "4"}
       extra: {description: "More packages: foundation", default: ""}
+      events: {description: "Only these events, separated by commas", default: ""}
 permissions:
   contents: read
 env:
@@ -37,6 +38,7 @@ jobs:
       SHARES: ${{ inputs.shares }}
       EXTRA: ${{ inputs.extra }}
       SHARE: ${{ matrix.share }}
+      EVENTS: ${{ inputs.events }}
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
@@ -46,7 +48,7 @@ jobs:
           key: care-${{ hashFiles('src/wind_turbine_early_fault/data.py') }}
           fail-on-cache-miss: true
       - run: uv sync --locked ${EXTRA:+--extra "$EXTRA"}
-      - run: uv run --no-sync python evals/score.py "$PART" "$METHODS" --share "$SHARE/$SHARES"
+      - run: uv run --no-sync python evals/score.py "$PART" "$METHODS" --share "$SHARE/$SHARES" ${EVENTS:+--events "$EVENTS"}
         timeout-minutes: 335
       - if: always()
         uses: actions/upload-artifact@v7
