@@ -94,7 +94,9 @@ def main() -> None:
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         farm = table.farm[event]
-        hours, _ = data.hourly(event)
+        hours, rows = data.hourly(event)
+        (CACHE / "rows").mkdir(exist_ok=True)
+        rows.to_parquet(CACHE / "rows" / f"{event}.parquet", index=False)
         began = time.time()
         errors = MAKE[method](hours, farm)
         seconds = time.time() - began
