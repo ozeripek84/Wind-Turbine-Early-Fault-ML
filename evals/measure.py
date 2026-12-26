@@ -165,6 +165,36 @@ def reasons(choice: dict, events: pd.DataFrame, table: pd.DataFrame) -> dict:
     }
 
 
+# ---------------------------------------------------------------- was it still running
+
+
+def running(choices: dict[str, dict], events: pd.DataFrame) -> dict:
+    """How many faults were announced while the turbine still made power: at least 1% of its rated
+    power on average over the 24 hours before the first alarm."""
+    names = list(choices)
+    out = {k: {"announced": 0, "announced while running": 0, "events": {}} for k in names}
+    calm_days = []
+    for event, about in events.iterrows():
+        hours, _ = data.hourly(event)
+        power = hours[catalog.CONTEXT[about.farm]["power"]].rolling(24, min_periods=1).mean()
+        if not about.fault:
+            calm_days.append(power[~hours.train])
+            continue
+        for k in names:
+            choice = choices[k]
+            series = common._series(choice["method"], event, name_of(choice), False)
+            raised = alarm.alarms(series.to_numpy(), choice["limits"][about.farm])
+            times = judge.known_at(series.index, common.delay(choice["method"]))[raised]
+            if not raised or (about.event_end - times[0]) < pd.Timedelta(days=1):
+                continue
+            now = float(power[series.index[raised[0]]])
+            out[k]["announced"] += 1
+            out[k]["announced while running"] += int(now >= 0.01)
+            out[k]["events"][int(event)] = round(now, 3)
+    out["calm hours without power"] = float((pd.concat(calm_days) < 0.01).mean())
+    return out
+
+
 # ---------------------------------------------------------------- the other questions
 
 
@@ -378,6 +408,7 @@ def main() -> None:
     m["curve"] = {k: curve(c, tuning, events) for k, c in quiet.items()}
     m["money"] = {k: money(rows) for k, rows in m["curve"].items()}
     m["promise"] = {k: promise(c, tuning, events, tables[k]) for k, c in quiet.items()}
+    m["running"] = running(quiet, events)
     m["reasons"] = reasons(quiet["normal"], events, tables["normal"])
     runs = pd.DataFrame(json.loads((common.RESULTS / "pilot.json").read_text())["runs"])
     runs = runs[runs.method == quiet["normal"]["method"]]

@@ -68,6 +68,11 @@ temperatures or all sensors) and the variant of the method are then chosen:
 9. Controls on the chosen normal behaviour model: without the comparison with the recent weeks; no wind speed among the
    inputs; no load at all; a random instead of a blocked split of the healthy year; the status as an input.
 
+10. Was the turbine still running? Of the faults announced a day ahead, how many had an average power of at least 1% of
+    the rated one in the 24 hours before the alarm. Added while the test was computing and before any of its results was
+    read: the chart of event 40, a turbine for choosing, showed an alarm nine days before the dated fault, but the rotor
+    had stopped by then. An announcement of that kind is worth less than the days ahead say.
+
 ## Money, all assumptions
 
 - A turbine has 1.1 major repairs and 0.3 major replacements a year (Carroll, McDonald, McMillan 2016, about 350 offshore

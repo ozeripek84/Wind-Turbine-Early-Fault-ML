@@ -14,6 +14,10 @@ import pandas as pd
 from wind_turbine_early_fault import alarm, catalog, models
 
 FILE = Path(__file__).parents[2] / "web" / "model.json"
+SOURCE = (
+    "Trained on CARE to Compare, version 6, https://zenodo.org/records/15846963, "
+    "Fraunhofer IEE and others, CC BY-SA 4.0. This file is under the same licence."
+)
 SETTINGS = {"num_leaves": 12, "min_data_in_leaf": 60}
 TREES = 60
 
