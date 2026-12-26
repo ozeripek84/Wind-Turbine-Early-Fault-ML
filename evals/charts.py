@@ -83,6 +83,13 @@ def trade(m: dict) -> str:
         parts.append(text(x(tick), top + tall + 20, tick, 12, SOFT, "middle"))
     blind = sorted({(r["false alarms per turbine year"], r["blind"]) for r in rows} | {(0, 0)})
     parts.append(path([(x(a), y(b)) for a, b in blind], SOFT, 1.5, "5 4"))
+    n = m["never stops"]
+    a, b = x(n["false alarms per turbine year"]), y(n["caught a day ahead"])
+    parts += [
+        f'<rect x="{a - 9:.1f}" y="{b - 9:.1f}" width="18" height="18" fill="#ffffff" '
+        f'stroke="{SOFT}" stroke-width="2"/>',
+        text(a - 16, b + 4, "an alarm that never stops", 12, SOFT, "end"),
+    ]
     for key, (_, color) in LINES.items():
         points = [
             (x(r["false alarms per turbine year"]), y(r["caught a day ahead"]), r["budget"])

@@ -1,0 +1,2431 @@
+{
+ "events": {
+  "choosing": {
+   "faults": 17,
+   "calm": 22
+  },
+  "test": {
+   "faults": 28,
+   "calm": 28
+  }
+ },
+ "quiet": {
+  "threshold": {
+   "coverage": 0.23507888794495704,
+   "accuracy": 0.9273873659700148,
+   "reliability": 0.603448275862069,
+   "earliness": 0.19370118931445246,
+   "care": 0.5774006170123016,
+   "faults": 28,
+   "caught": 14,
+   "caught a day ahead": 14,
+   "median days ahead": 15.61111111111111,
+   "mean days ahead": 21.187996031746028,
+   "false alarms": 10,
+   "calm windows with an alarm": 9,
+   "calm windows": 28,
+   "turbine years watched": 1.5940375693969122,
+   "false alarms per turbine year": 6.27337786259542,
+   "interval": {
+    "announced": {
+     "low": 0.3333333333333333,
+     "high": 0.6896551724137931
+    },
+    "false alarms per turbine year": {
+     "low": 3.1302551730359904,
+     "high": 10.434713486741535
+    },
+    "care": {
+     "low": 0.49388120751899933,
+     "high": 0.6543167594540112
+    }
+   },
+   "choice": {
+    "method": "threshold-outside",
+    "sensors": "temperature",
+    "window": 72,
+    "at least": 1,
+    "side": "both",
+    "budget": 2,
+    "limits": {
+     "A": 1.281,
+     "B": 1.351,
+     "C": 1.284
+    },
+    "on the turbines for choosing": {
+     "caught": 9.0,
+     "caught a day ahead": 9.0,
+     "false alarms": 5.0,
+     "care": 0.5874
+    }
+   },
+   "exchanged": {
+    "announced": 14,
+    "announced, exchanged": 9.8436,
+    "p of announced": 0.01979604079184163,
+    "earliness": 0.19370118931445246,
+    "earliness, exchanged": 0.1313923625979469,
+    "p of earliness": 0.03499300139972006
+   },
+   "blind": 5.75010910496948,
+   "by farm": {
+    "A": {
+     "coverage": 0.11904206458238445,
+     "accuracy": 0.9622322435174747,
+     "reliability": 0.6521739130434783,
+     "earliness": 0.053638366709581775,
+     "care": 0.5498637662740788,
+     "faults": 7,
+     "caught": 3,
+     "caught a day ahead": 3,
+     "median days ahead": 6.340277777777778,
+     "mean days ahead": 6.803240740740741,
+     "false alarms": 1,
+     "calm windows with an alarm": 1,
+     "calm windows": 6,
+     "turbine years watched": 0.29528861510381016,
+     "false alarms per turbine year": 3.386517288004636
+    },
+    "B": {
+     "coverage": 0.29076621333112784,
+     "accuracy": 0.9605326700859561,
+     "reliability": 0.625,
+     "earliness": 0.1361653243965784,
+     "care": 0.5945993755799237,
+     "faults": 4,
+     "caught": 3,
+     "caught a day ahead": 3,
+     "median days ahead": 31.166666666666668,
+     "mean days ahead": 32.02777777777778,
+     "false alarms": 3,
+     "calm windows with an alarm": 2,
+     "calm windows": 6,
+     "turbine years watched": 0.5029660050193931,
+     "false alarms per turbine year": 5.964617827171693
+    },
+    "C": {
+     "coverage": 0.26975585629750554,
+     "accuracy": 0.9018910478462394,
+     "reliability": 0.5797101449275363,
+     "earliness": 0.26491196683831075,
+     "care": 0.5836320127511663,
+     "faults": 17,
+     "caught": 8,
+     "caught a day ahead": 8,
+     "median days ahead": 15.61111111111111,
+     "mean days ahead": 22.517361111111107,
+     "false alarms": 6,
+     "calm windows with an alarm": 6,
+     "calm windows": 16,
+     "turbine years watched": 0.7957829492737091,
+     "false alarms per turbine year": 7.53974435551308
+    }
+   },
+   "seconds": {
+    "A": 1.9000000000000001,
+    "B": 2.444,
+    "C": 0.34030303030303033
+   },
+   "memory, GB": 0.46
+  },
+  "normal": {
+   "coverage": 0.22621837600654507,
+   "accuracy": 0.9182944669578748,
+   "reliability": 0.546875,
+   "earliness": 0.1285883528295429,
+   "care": 0.5476541325503674,
+   "faults": 28,
+   "caught": 14,
+   "caught a day ahead": 13,
+   "median days ahead": 7.395833333333334,
+   "mean days ahead": 12.166170634920636,
+   "false alarms": 18,
+   "calm windows with an alarm": 13,
+   "calm windows": 28,
+   "turbine years watched": 1.5940375693969122,
+   "false alarms per turbine year": 11.292080152671756,
+   "interval": {
+    "announced": {
+     "low": 0.2916666666666667,
+     "high": 0.625
+    },
+    "false alarms per turbine year": {
+     "low": 6.3986082582683546,
+     "high": 17.41553223967865
+    },
+    "care": {
+     "low": 0.4748249290800961,
+     "high": 0.6055319989090662
+    }
+   },
+   "against threshold": {
+    "announced": {
+     "difference": -0.0357142857142857,
+     "low": -0.2692307692307692,
+     "high": 0.19230769230769224
+    },
+    "false alarms per turbine year": {
+     "difference": 5.0187022900763365,
+     "low": -1.6877102930506371,
+     "high": 12.1745983990129
+    },
+    "care": {
+     "difference": -0.029746484461934175,
+     "low": -0.09421599954627789,
+     "high": 0.03556262978769904
+    }
+   },
+   "choice": {
+    "method": "normal-recent",
+    "sensors": "temperature",
+    "window": 24,
+    "at least": 2,
+    "side": "both",
+    "budget": 8,
+    "limits": {
+     "A": 1.057,
+     "B": 1.103,
+     "C": 1.171
+    },
+    "on the turbines for choosing": {
+     "caught": 12.0,
+     "caught a day ahead": 10.0,
+     "false alarms": 5.0,
+     "care": 0.5938
+    }
+   },
+   "exchanged": {
+    "announced": 13,
+    "announced, exchanged": 11.6848,
+    "p of announced": 0.3233353329334133,
+    "earliness": 0.1285883528295429,
+    "earliness, exchanged": 0.11381995315478245,
+    "p of earliness": 0.3113377324535093
+   },
+   "blind": 8.773227970873723,
+   "by farm": {
+    "A": {
+     "coverage": 0.18915609710626716,
+     "accuracy": 0.9670946155312636,
+     "reliability": 0.43478260869565216,
+     "earliness": 0.09303326023542438,
+     "care": 0.5302322394199741,
+     "faults": 7,
+     "caught": 2,
+     "caught a day ahead": 2,
+     "median days ahead": 8.10763888888889,
+     "mean days ahead": 8.10763888888889,
+     "false alarms": 2,
+     "calm windows with an alarm": 2,
+     "calm windows": 6,
+     "turbine years watched": 0.29528861510381016,
+     "false alarms per turbine year": 6.773034576009272
+    },
+    "B": {
+     "coverage": 0.10297880943431748,
+     "accuracy": 0.9674152189184794,
+     "reliability": 0.4166666666666667,
+     "earliness": 0.02074907250748825,
+     "care": 0.4950449972890862,
+     "faults": 4,
+     "caught": 1,
+     "caught a day ahead": 1,
+     "median days ahead": 11.916666666666666,
+     "mean days ahead": 11.916666666666666,
+     "false alarms": 2,
+     "calm windows with an alarm": 1,
+     "calm windows": 6,
+     "turbine years watched": 0.5029660050193931,
+     "false alarms per turbine year": 3.9764118847811294
+    },
+    "C": {
+     "coverage": 0.27047685945306604,
+     "accuracy": 0.881574129257627,
+     "reliability": 0.5913978494623656,
+     "earliness": 0.16860263338525155,
+     "care": 0.5587251201631874,
+     "faults": 17,
+     "caught": 11,
+     "caught a day ahead": 10,
+     "median days ahead": 6.041666666666667,
+     "mean days ahead": 12.926767676767678,
+     "false alarms": 14,
+     "calm windows with an alarm": 10,
+     "calm windows": 16,
+     "turbine years watched": 0.7957829492737091,
+     "false alarms per turbine year": 17.59273682953052
+    }
+   },
+   "seconds": {
+    "A": 13.220769230769232,
+    "B": 14.496,
+    "C": 68.87787878787879
+   },
+   "memory, GB": 0.46
+  },
+  "foundation": {
+   "coverage": 0.14861879037484807,
+   "accuracy": 0.9775573493274153,
+   "reliability": 0.5113636363636364,
+   "earliness": 0.0888032193711633,
+   "care": 0.5407800689528957,
+   "faults": 28,
+   "caught": 12,
+   "caught a day ahead": 10,
+   "median days ahead": 2.5381944444444446,
+   "mean days ahead": 10.198495370370372,
+   "false alarms": 9,
+   "calm windows with an alarm": 7,
+   "calm windows": 28,
+   "turbine years watched": 1.5940375693969122,
+   "false alarms per turbine year": 5.646040076335878,
+   "interval": {
+    "announced": {
+     "low": 0.20833333333333334,
+     "high": 0.5
+    },
+    "false alarms per turbine year": {
+     "low": 2.5991017989433076,
+     "high": 9.281438599403536
+    },
+    "care": {
+     "low": 0.48193542008744095,
+     "high": 0.5951402315129166
+    }
+   },
+   "against normal": {
+    "announced": {
+     "difference": -0.10714285714285715,
+     "low": -0.30443143812709034,
+     "high": 0.09090909090909088
+    },
+    "false alarms per turbine year": {
+     "difference": -5.646040076335878,
+     "low": -10.498306693673115,
+     "high": -0.7242174500852916
+    },
+    "care": {
+     "difference": -0.00687406359747178,
+     "low": -0.07102419034808925,
+     "high": 0.05773738068986791
+    }
+   },
+   "against threshold": {
+    "announced": {
+     "difference": -0.14285714285714285,
+     "low": -0.2858294930875576,
+     "high": 0.0
+    },
+    "false alarms per turbine year": {
+     "difference": -0.6273377862595417,
+     "low": -5.064861559560715,
+     "high": 3.457784706144433
+    },
+    "care": {
+     "difference": -0.036620548059405955,
+     "low": -0.11318125601104932,
+     "high": 0.04138125713922283
+    }
+   },
+   "choice": {
+    "method": "chronos-mini",
+    "sensors": "temperature",
+    "window": 24,
+    "at least": 1,
+    "side": "both",
+    "budget": 1,
+    "limits": {
+     "A": 1.438,
+     "B": 2.055,
+     "C": 1.784
+    },
+    "on the turbines for choosing": {
+     "caught": 11.0,
+     "caught a day ahead": 10.0,
+     "false alarms": 5.0,
+     "care": 0.5784
+    }
+   },
+   "exchanged": {
+    "announced": 10,
+    "announced, exchanged": 8.2904,
+    "p of announced": 0.21895620875824834,
+    "earliness": 0.0888032193711633,
+    "earliness, exchanged": 0.06018364774828384,
+    "p of earliness": 0.04919016196760648
+   },
+   "blind": 5.295631030157802,
+   "by farm": {
+    "A": {
+     "coverage": 0.0370169666281993,
+     "accuracy": 0.9704957187114057,
+     "reliability": 0.3333333333333333,
+     "earliness": 0.008571333122284672,
+     "care": 0.46398261410132574,
+     "faults": 7,
+     "caught": 1,
+     "caught a day ahead": 1,
+     "median days ahead": 1.4305555555555556,
+     "mean days ahead": 1.4305555555555556,
+     "false alarms": 2,
+     "calm windows with an alarm": 2,
+     "calm windows": 6,
+     "turbine years watched": 0.29528861510381016,
+     "false alarms per turbine year": 6.773034576009272
+    },
+    "B": {
+     "coverage": 0.03733553293675629,
+     "accuracy": 0.9949094595801183,
+     "reliability": 0.0,
+     "earliness": 0.010337999982184484,
+     "care": 0.0,
+     "faults": 4,
+     "caught": 1,
+     "caught a day ahead": 0,
+     "median days ahead": 0.0,
+     "mean days ahead": 0.0,
+     "false alarms": 0,
+     "calm windows with an alarm": 0,
+     "calm windows": 6,
+     "turbine years watched": 0.5029660050193931,
+     "false alarms per turbine year": 0.0
+    },
+    "C": {
+     "coverage": 0.22075677837360738,
+     "accuracy": 0.9736984194636553,
+     "reliability": 0.5797101449275363,
+     "earliness": 0.14030228297693184,
+     "care": 0.5776332090410772,
+     "faults": 17,
+     "caught": 10,
+     "caught a day ahead": 9,
+     "median days ahead": 3.135416666666667,
+     "mean days ahead": 12.095138888888888,
+     "false alarms": 7,
+     "calm windows with an alarm": 5,
+     "calm windows": 16,
+     "turbine years watched": 0.7957829492737091,
+     "false alarms per turbine year": 8.79636841476526
+    }
+   },
+   "seconds": {
+    "A": 100.33538461538461,
+    "B": 117.446,
+    "C": 284.8918181818181
+   },
+   "memory, GB": 3.37
+  }
+ },
+ "best score": {
+  "threshold": {
+   "coverage": 0.1676219005196036,
+   "accuracy": 0.9261489025580375,
+   "reliability": 0.55,
+   "earliness": 0.12622168172945084,
+   "care": 0.5392282774730258,
+   "faults": 28,
+   "caught": 12,
+   "caught a day ahead": 12,
+   "median days ahead": 11.711805555555557,
+   "mean days ahead": 17.807291666666668,
+   "false alarms": 11,
+   "calm windows with an alarm": 9,
+   "calm windows": 28,
+   "turbine years watched": 1.5940375693969122,
+   "false alarms per turbine year": 6.900715648854963,
+   "interval": {
+    "announced": {
+     "low": 0.25,
+     "high": 0.64
+    },
+    "false alarms per turbine year": {
+     "low": 3.534797041103355,
+     "high": 10.930379146344272
+    },
+    "care": {
+     "low": 0.47208322389587465,
+     "high": 0.6040607514729209
+    }
+   },
+   "choice": {
+    "method": "threshold-outside",
+    "sensors": "temperature",
+    "window": 72,
+    "at least": 2,
+    "side": "both",
+    "budget": 4,
+    "limits": {
+     "A": 1.035,
+     "B": 1.082,
+     "C": 1.157
+    },
+    "on the turbines for choosing": {
+     "caught": 11.0,
+     "caught a day ahead": 11.0,
+     "false alarms": 8.0,
+     "care": 0.5956
+    }
+   }
+  },
+  "normal": {
+   "coverage": 0.24226079529667863,
+   "accuracy": 0.9022662657692749,
+   "reliability": 0.49107142857142855,
+   "earliness": 0.16297359101969985,
+   "care": 0.5401676692852714,
+   "faults": 28,
+   "caught": 11,
+   "caught a day ahead": 9,
+   "median days ahead": 6.375,
+   "mean days ahead": 13.938762626262626,
+   "false alarms": 13,
+   "calm windows with an alarm": 12,
+   "calm windows": 28,
+   "turbine years watched": 1.5940375693969122,
+   "false alarms per turbine year": 8.155391221374046,
+   "interval": {
+    "announced": {
+     "low": 0.1875,
+     "high": 0.4762422360248444
+    },
+    "false alarms per turbine year": {
+     "low": 5.003724628301278,
+     "high": 12.122358738289757
+    },
+    "care": {
+     "low": 0.4561854721457544,
+     "high": 0.6142007860012316
+    }
+   },
+   "against threshold": {
+    "announced": {
+     "difference": -0.1071428571428571,
+     "low": -0.34615384615384615,
+     "high": 0.09677419354838712
+    },
+    "false alarms per turbine year": {
+     "difference": 1.2546755725190835,
+     "low": -2.493918739045212,
+     "high": 4.961054436517888
+    },
+    "care": {
+     "difference": 0.0009393918122455602,
+     "low": -0.07112292236263427,
+     "high": 0.07150091048437364
+    }
+   },
+   "choice": {
+    "method": "normal-recent",
+    "sensors": "all",
+    "window": 12,
+    "at least": 1,
+    "side": "both",
+    "budget": 4,
+    "limits": {
+     "A": 1.376,
+     "B": 1.583,
+     "C": 2.543
+    },
+    "on the turbines for choosing": {
+     "caught": 11.0,
+     "caught a day ahead": 11.0,
+     "false alarms": 9.0,
+     "care": 0.6392
+    }
+   }
+  },
+  "foundation": {
+   "coverage": 0.335487655607543,
+   "accuracy": 0.8614165903121866,
+   "reliability": 0.5,
+   "earliness": 0.2738575444430803,
+   "care": 0.5664356761349993,
+   "faults": 28,
+   "caught": 18,
+   "caught a day ahead": 17,
+   "median days ahead": 7.743055555555555,
+   "mean days ahead": 16.592592592592595,
+   "false alarms": 31,
+   "calm windows with an alarm": 18,
+   "calm windows": 28,
+   "turbine years watched": 1.5940375693969122,
+   "false alarms per turbine year": 19.447471374045804,
+   "interval": {
+    "announced": {
+     "low": 0.4375,
+     "high": 0.7777777777777778
+    },
+    "false alarms per turbine year": {
+     "low": 13.745000419043443,
+     "high": 24.82286166854178
+    },
+    "care": {
+     "low": 0.485199339997313,
+     "high": 0.6416312651453915
+    }
+   },
+   "against normal": {
+    "announced": {
+     "difference": 0.28571428571428564,
+     "low": 0.09999999999999998,
+     "high": 0.48148148148148145
+    },
+    "false alarms per turbine year": {
+     "difference": 11.292080152671758,
+     "low": 5.651051901667521,
+     "high": 16.14447543445935
+    },
+    "care": {
+     "difference": 0.026268006849727965,
+     "low": -0.05175915329728159,
+     "high": 0.11064164241691377
+    }
+   },
+   "against threshold": {
+    "announced": {
+     "difference": 0.17857142857142855,
+     "low": 0.0,
+     "high": 0.33333333333333337
+    },
+    "false alarms per turbine year": {
+     "difference": 12.546755725190842,
+     "low": 5.944817339367984,
+     "high": 18.358406332180326
+    },
+    "care": {
+     "difference": 0.027207398661973525,
+     "low": -0.04002965870233894,
+     "high": 0.10662358862078997
+    }
+   },
+   "choice": {
+    "method": "chronos-mini",
+    "sensors": "temperature",
+    "window": 72,
+    "at least": 1,
+    "side": "both",
+    "budget": 12,
+    "limits": {
+     "A": 1.082,
+     "B": 1.072,
+     "C": 1.113
+    },
+    "on the turbines for choosing": {
+     "caught": 17.0,
+     "caught a day ahead": 15.0,
+     "false alarms": 25.0,
+     "care": 0.6121
+    }
+   }
+  }
+ },
+ "curve": {
+  "threshold": [
+   {
+    "budget": 1,
+    "coverage": 0.1968402880757964,
+    "accuracy": 0.9469118932784103,
+    "reliability": 0.7065217391304348,
+    "earliness": 0.16875500477869101,
+    "care": 0.5931881637083485,
+    "faults": 28,
+    "caught": 13,
+    "caught a day ahead": 13,
+    "median days ahead": 16.6875,
+    "mean days ahead": 19.183226495726494,
+    "false alarms": 4,
+    "calm windows with an alarm": 4,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 2.5093511450381683,
+    "blind": 2.665642780850617
+   },
+   {
+    "budget": 2,
+    "coverage": 0.23492034559561667,
+    "accuracy": 0.9276647229174771,
+    "reliability": 0.603448275862069,
+    "earliness": 0.19361034376962824,
+    "care": 0.5774616822124536,
+    "faults": 28,
+    "caught": 14,
+    "caught a day ahead": 14,
+    "median days ahead": 15.61111111111111,
+    "mean days ahead": 21.187996031746028,
+    "false alarms": 10,
+    "calm windows with an alarm": 9,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 6.27337786259542,
+    "blind": 5.75010910496948
+   },
+   {
+    "budget": 4,
+    "coverage": 0.2765225110035341,
+    "accuracy": 0.8982910222171698,
+    "reliability": 0.5645161290322581,
+    "earliness": 0.23799842225220802,
+    "care": 0.5751238213444679,
+    "faults": 28,
+    "caught": 15,
+    "caught a day ahead": 15,
+    "median days ahead": 16.729166666666668,
+    "mean days ahead": 21.797685185185184,
+    "false alarms": 15,
+    "calm windows with an alarm": 11,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 9.41006679389313,
+    "blind": 7.7503015607954655
+   },
+   {
+    "budget": 8,
+    "coverage": 0.3987312897028686,
+    "accuracy": 0.8426748057288054,
+    "reliability": 0.5921052631578947,
+    "earliness": 0.33917669540126333,
+    "care": 0.6030725719439275,
+    "faults": 28,
+    "caught": 18,
+    "caught a day ahead": 18,
+    "median days ahead": 14.770833333333332,
+    "mean days ahead": 19.26736111111111,
+    "false alarms": 23,
+    "calm windows with an alarm": 16,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 14.428769083969467,
+    "blind": 10.25506868099761
+   },
+   {
+    "budget": 12,
+    "coverage": 0.4334066008432488,
+    "accuracy": 0.7984969004563996,
+    "reliability": 0.5813953488372093,
+    "earliness": 0.3679893464810854,
+    "care": 0.5959570194148686,
+    "faults": 28,
+    "caught": 20,
+    "caught a day ahead": 19,
+    "median days ahead": 11.538194444444445,
+    "mean days ahead": 17.575,
+    "false alarms": 27,
+    "calm windows with an alarm": 18,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 16.938120229007634,
+    "blind": 11.281690725624298
+   },
+   {
+    "budget": 24,
+    "coverage": 0.7125826340220355,
+    "accuracy": 0.006930174413124594,
+    "reliability": 0.5555555555555556,
+    "earliness": 0.9134153066945149,
+    "care": 0.006930174413124594,
+    "faults": 28,
+    "caught": 28,
+    "caught a day ahead": 28,
+    "median days ahead": 10.85763888888889,
+    "mean days ahead": 17.155505952380953,
+    "false alarms": 28,
+    "calm windows with an alarm": 28,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 17.565458015267176,
+    "blind": 11.520001235631083
+   }
+  ],
+  "normal": [
+   {
+    "budget": 1,
+    "coverage": 0.10117581582609905,
+    "accuracy": 0.9784561365485803,
+    "reliability": 0.3333333333333333,
+    "earliness": 0.07591941775701286,
+    "care": 0.4934681680027212,
+    "faults": 28,
+    "caught": 4,
+    "caught a day ahead": 3,
+    "median days ahead": 5.118055555555555,
+    "mean days ahead": 6.970486111111112,
+    "false alarms": 5,
+    "calm windows with an alarm": 4,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 3.13668893129771,
+    "blind": 3.245801348905047
+   },
+   {
+    "budget": 2,
+    "coverage": 0.11900691530515244,
+    "accuracy": 0.9661917024284957,
+    "reliability": 0.39473684210526316,
+    "earliness": 0.08540155251074068,
+    "care": 0.5063057429556295,
+    "faults": 28,
+    "caught": 7,
+    "caught a day ahead": 7,
+    "median days ahead": 11.375,
+    "mean days ahead": 16.413690476190478,
+    "false alarms": 7,
+    "calm windows with an alarm": 6,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 4.391364503816794,
+    "blind": 4.320714721530132
+   },
+   {
+    "budget": 4,
+    "coverage": 0.15845046868252413,
+    "accuracy": 0.947883669451241,
+    "reliability": 0.4166666666666667,
+    "earliness": 0.09799319755524585,
+    "care": 0.5137755343613837,
+    "faults": 28,
+    "caught": 10,
+    "caught a day ahead": 9,
+    "median days ahead": 10.125,
+    "mean days ahead": 13.880555555555556,
+    "false alarms": 13,
+    "calm windows with an alarm": 10,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 8.155391221374046,
+    "blind": 6.99965340262969
+   },
+   {
+    "budget": 8,
+    "coverage": 0.22621837600654507,
+    "accuracy": 0.9182944669578748,
+    "reliability": 0.546875,
+    "earliness": 0.1285883528295429,
+    "care": 0.5476541325503674,
+    "faults": 28,
+    "caught": 14,
+    "caught a day ahead": 13,
+    "median days ahead": 7.395833333333334,
+    "mean days ahead": 12.166170634920636,
+    "false alarms": 18,
+    "calm windows with an alarm": 13,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 11.292080152671756,
+    "blind": 8.773227970873723
+   },
+   {
+    "budget": 12,
+    "coverage": 0.29089811494935436,
+    "accuracy": 0.8966378198358668,
+    "reliability": 0.5128205128205128,
+    "earliness": 0.1549709132482708,
+    "care": 0.5503930361379743,
+    "faults": 28,
+    "caught": 16,
+    "caught a day ahead": 15,
+    "median days ahead": 7.395833333333334,
+    "mean days ahead": 14.340711805555555,
+    "false alarms": 25,
+    "calm windows with an alarm": 18,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 15.68344465648855,
+    "blind": 10.783828150200039
+   },
+   {
+    "budget": 24,
+    "coverage": 0.6002051635647803,
+    "accuracy": 0.4626776001264706,
+    "reliability": 0.5701754385964912,
+    "earliness": 0.6006970716115816,
+    "care": 0.4626776001264706,
+    "faults": 28,
+    "caught": 27,
+    "caught a day ahead": 25,
+    "median days ahead": 9.194444444444445,
+    "mean days ahead": 15.970679012345679,
+    "false alarms": 37,
+    "calm windows with an alarm": 25,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 23.211498091603055,
+    "blind": 13.40039500873975
+   }
+  ],
+  "foundation": [
+   {
+    "budget": 1,
+    "coverage": 0.14861879037484807,
+    "accuracy": 0.9775573493274153,
+    "reliability": 0.5113636363636364,
+    "earliness": 0.0888032193711633,
+    "care": 0.5407800689528957,
+    "faults": 28,
+    "caught": 12,
+    "caught a day ahead": 10,
+    "median days ahead": 2.5381944444444446,
+    "mean days ahead": 10.198495370370372,
+    "false alarms": 9,
+    "calm windows with an alarm": 7,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 5.646040076335878,
+    "blind": 5.295631030157802
+   },
+   {
+    "budget": 2,
+    "coverage": 0.16916540709826067,
+    "accuracy": 0.9679844252740114,
+    "reliability": 0.5288461538461539,
+    "earliness": 0.10446430408485645,
+    "care": 0.5476889431154588,
+    "faults": 28,
+    "caught": 14,
+    "caught a day ahead": 13,
+    "median days ahead": 5.458333333333334,
+    "mean days ahead": 10.99454365079365,
+    "false alarms": 12,
+    "calm windows with an alarm": 9,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 7.528053435114504,
+    "blind": 6.600783047909915
+   },
+   {
+    "budget": 4,
+    "coverage": 0.21814579776730966,
+    "accuracy": 0.9535694848764119,
+    "reliability": 0.46875,
+    "earliness": 0.1300642313460077,
+    "care": 0.5448197997732283,
+    "faults": 28,
+    "caught": 15,
+    "caught a day ahead": 14,
+    "median days ahead": 5.541666666666667,
+    "mean days ahead": 15.128240740740742,
+    "false alarms": 18,
+    "calm windows with an alarm": 13,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 11.292080152671756,
+    "blind": 8.773227970873723
+   },
+   {
+    "budget": 8,
+    "coverage": 0.2486673782452557,
+    "accuracy": 0.9361559114057137,
+    "reliability": 0.49242424242424243,
+    "earliness": 0.15379286406804613,
+    "care": 0.5534392615097944,
+    "faults": 28,
+    "caught": 17,
+    "caught a day ahead": 16,
+    "median days ahead": 5.541666666666667,
+    "mean days ahead": 14.238153594771243,
+    "false alarms": 23,
+    "calm windows with an alarm": 15,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 14.428769083969467,
+    "blind": 10.25506868099761
+   },
+   {
+    "budget": 12,
+    "coverage": 0.26481904110623367,
+    "accuracy": 0.9238784541897921,
+    "reliability": 0.4861111111111111,
+    "earliness": 0.16869064208874968,
+    "care": 0.5534755405371358,
+    "faults": 28,
+    "caught": 17,
+    "caught a day ahead": 17,
+    "median days ahead": 6.083333333333333,
+    "mean days ahead": 15.061683006535945,
+    "false alarms": 28,
+    "calm windows with an alarm": 16,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 17.565458015267176,
+    "blind": 11.520001235631083
+   },
+   {
+    "budget": 24,
+    "coverage": 0.3183137725859872,
+    "accuracy": 0.8777326894419171,
+    "reliability": 0.4878048780487805,
+    "earliness": 0.2148673458191071,
+    "care": 0.5552902750675418,
+    "faults": 28,
+    "caught": 18,
+    "caught a day ahead": 18,
+    "median days ahead": 7.284722222222221,
+    "mean days ahead": 14.836033950617283,
+    "false alarms": 41,
+    "calm windows with an alarm": 20,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 25.72084923664122,
+    "blind": 14.111271461146208
+   }
+  ]
+ },
+ "money": {
+  "threshold": [
+   {
+    "budget": 1,
+    "announced": 0.4642857142857143,
+    "false alarms": 2.5093511450381683,
+    "5000": -9296.755725190842,
+    "20000": 453.244274809158,
+    "50000": 19953.244274809156,
+    "100000": 52453.244274809156,
+    "pays from": 19302.701115678217
+   },
+   {
+    "budget": 2,
+    "announced": 0.5,
+    "false alarms": 6.27337786259542,
+    "5000": -27866.8893129771,
+    "20000": -17366.8893129771,
+    "50000": 3633.1106870229014,
+    "100000": 38633.1106870229,
+    "pays from": 44809.84187568157
+   },
+   {
+    "budget": 4,
+    "announced": 0.5357142857142857,
+    "false alarms": 9.41006679389313,
+    "5000": -43300.333969465646,
+    "20000": -32050.333969465646,
+    "50000": -9550.333969465653,
+    "100000": 27949.66603053434,
+    "pays from": 62733.778625954204
+   },
+   {
+    "budget": 8,
+    "announced": 0.6428571428571429,
+    "false alarms": 14.428769083969467,
+    "5000": -67643.84541984733,
+    "20000": -54143.845419847334,
+    "50000": -27143.845419847334,
+    "100000": 17856.154580152666,
+    "pays from": 80159.82824427482
+   },
+   {
+    "budget": 12,
+    "announced": 0.6785714285714286,
+    "false alarms": 16.938120229007634,
+    "5000": -79940.60114503816,
+    "20000": -65690.60114503816,
+    "50000": -37190.60114503816,
+    "100000": 10309.398854961837,
+    "pays from": 89148.00120530333
+   },
+   {
+    "budget": 24,
+    "announced": 1.0,
+    "false alarms": 17.565458015267176,
+    "5000": -80827.29007633588,
+    "20000": -59827.29007633588,
+    "50000": -17827.290076335878,
+    "100000": 52172.70992366412,
+    "pays from": 62733.778625954204
+   }
+  ],
+  "normal": [
+   {
+    "budget": 1,
+    "announced": 0.10714285714285714,
+    "false alarms": 3.13668893129771,
+    "5000": -14933.44465648855,
+    "20000": -12683.44465648855,
+    "50000": -8183.444656488549,
+    "100000": -683.4446564885493,
+    "pays from": 104556.29770992366
+   },
+   {
+    "budget": 2,
+    "announced": 0.25,
+    "false alarms": 4.391364503816794,
+    "5000": -20206.82251908397,
+    "20000": -14956.82251908397,
+    "50000": -4456.822519083969,
+    "100000": 13043.17748091603,
+    "pays from": 62733.778625954204
+   },
+   {
+    "budget": 4,
+    "announced": 0.32142857142857145,
+    "false alarms": 8.155391221374046,
+    "5000": -38526.95610687023,
+    "20000": -31776.95610687023,
+    "50000": -18276.95610687023,
+    "100000": 4223.043893129769,
+    "pays from": 90615.45801526718
+   },
+   {
+    "budget": 8,
+    "announced": 0.4642857142857143,
+    "false alarms": 11.292080152671756,
+    "5000": -53210.40076335878,
+    "20000": -43460.40076335878,
+    "50000": -23960.400763358783,
+    "100000": 8539.599236641217,
+    "pays from": 86862.15502055197
+   },
+   {
+    "budget": 12,
+    "announced": 0.5357142857142857,
+    "false alarms": 15.68344465648855,
+    "5000": -74667.22328244275,
+    "20000": -63417.22328244275,
+    "50000": -40917.223282442756,
+    "100000": -3417.223282442763,
+    "pays from": 104556.29770992367
+   },
+   {
+    "budget": 24,
+    "announced": 0.8928571428571429,
+    "false alarms": 23.211498091603055,
+    "5000": -109807.49045801528,
+    "20000": -91057.49045801528,
+    "50000": -53557.49045801528,
+    "100000": 8942.50954198472,
+    "pays from": 92845.99236641222
+   }
+  ],
+  "foundation": [
+   {
+    "budget": 1,
+    "announced": 0.35714285714285715,
+    "false alarms": 5.646040076335878,
+    "5000": -25730.20038167939,
+    "20000": -18230.20038167939,
+    "50000": -3230.2003816793913,
+    "100000": 21769.79961832061,
+    "pays from": 56460.40076335878
+   },
+   {
+    "budget": 2,
+    "announced": 0.4642857142857143,
+    "false alarms": 7.528053435114504,
+    "5000": -34390.267175572524,
+    "20000": -24640.267175572524,
+    "50000": -5140.267175572524,
+    "100000": 27359.732824427476,
+    "pays from": 57908.10334703465
+   },
+   {
+    "budget": 4,
+    "announced": 0.5,
+    "false alarms": 11.292080152671756,
+    "5000": -52960.40076335878,
+    "20000": -42460.40076335878,
+    "50000": -21460.400763358783,
+    "100000": 13539.599236641217,
+    "pays from": 80657.71537622684
+   },
+   {
+    "budget": 8,
+    "announced": 0.5714285714285714,
+    "false alarms": 14.428769083969467,
+    "5000": -68143.84541984733,
+    "20000": -56143.845419847334,
+    "50000": -32143.845419847334,
+    "100000": 7856.154580152666,
+    "pays from": 90179.80677480917
+   },
+   {
+    "budget": 12,
+    "announced": 0.6071428571428571,
+    "false alarms": 17.565458015267176,
+    "5000": -83577.29007633588,
+    "20000": -70827.29007633588,
+    "50000": -45327.290076335885,
+    "100000": -2827.290076335892,
+    "pays from": 103326.2236192187
+   },
+   {
+    "budget": 24,
+    "announced": 0.6428571428571429,
+    "false alarms": 25.72084923664122,
+    "5000": -124104.24618320611,
+    "20000": -110604.24618320611,
+    "50000": -83604.24618320611,
+    "100000": -38604.24618320611,
+    "pays from": 142893.606870229
+   }
+  ]
+ },
+ "promise": {
+  "threshold": {
+   "farms": [
+    {
+     "farm": "A",
+     "limit": 1.281,
+     "healthy years, choosing": 2.137466113971801,
+     "healthy years, test": 0.9356297302542209,
+     "calm windows, test": 3.386517288004636
+    },
+    {
+     "farm": "B",
+     "limit": 1.351,
+     "healthy years, choosing": 1.8656797597370351,
+     "healthy years, test": 1.270051313009357,
+     "calm windows, test": 5.964617827171693
+    },
+    {
+     "farm": "C",
+     "limit": 1.284,
+     "healthy years, choosing": 2.067194132424706,
+     "healthy years, test": 2.018008250377802,
+     "calm windows, test": 7.53974435551308
+    }
+   ],
+   "inside the 90% band, calm windows": 0.884044211976619,
+   "error in the healthy year": 26.288226910999843,
+   "error in calm windows": 27.239076375961304
+  },
+  "normal": {
+   "farms": [
+    {
+     "farm": "A",
+     "limit": 1.057,
+     "healthy years, choosing": 7.96455025640236,
+     "healthy years, test": 9.239477953561428,
+     "calm windows, test": 6.773034576009272
+    },
+    {
+     "farm": "B",
+     "limit": 1.103,
+     "healthy years, choosing": 7.962656439241017,
+     "healthy years, test": 8.801663884832047,
+     "calm windows, test": 3.9764118847811294
+    },
+    {
+     "farm": "C",
+     "limit": 1.171,
+     "healthy years, choosing": 7.986210109480551,
+     "healthy years, test": 8.562901946086894,
+     "calm windows, test": 17.59273682953052
+    }
+   ],
+   "inside the 90% band, calm windows": 0.8990368247158221,
+   "error in the healthy year": 1.8531185655122149,
+   "error in calm windows": 1.8414859454621804
+  },
+  "foundation": {
+   "farms": [
+    {
+     "farm": "A",
+     "limit": 1.438,
+     "healthy years, choosing": 1.0514573587621445,
+     "healthy years, test": 0.7365458135529135,
+     "calm windows, test": 6.773034576009272
+    },
+    {
+     "farm": "B",
+     "limit": 2.055,
+     "healthy years, choosing": 0.9153179492534196,
+     "healthy years, test": 0.9148880655429734,
+     "calm windows, test": 0.0
+    },
+    {
+     "farm": "C",
+     "limit": 1.784,
+     "healthy years, choosing": 1.124879697157645,
+     "healthy years, test": 0.9982592851681336,
+     "calm windows, test": 8.79636841476526
+    }
+   ],
+   "inside the 90% band, calm windows": 0.9042083133215243,
+   "error in the healthy year": 1.3751375345247132,
+   "error in calm windows": 1.2825664430856705
+  }
+ },
+ "from the start": {
+  "threshold": {
+   "faults": 8,
+   "calm": 1
+  },
+  "normal": {
+   "faults": 7,
+   "calm": 3
+  },
+  "foundation": {
+   "faults": 3,
+   "calm": 0
+  }
+ },
+ "never stops": {
+  "coverage": 0.7128406290648204,
+  "accuracy": 0.001767675460455378,
+  "reliability": 0.5555555555555556,
+  "earliness": 0.9977850978164337,
+  "care": 0.001767675460455378,
+  "faults": 28,
+  "caught": 28,
+  "caught a day ahead": 28,
+  "median days ahead": 11.32986111111111,
+  "mean days ahead": 17.331101190476193,
+  "false alarms": 28,
+  "calm windows with an alarm": 28,
+  "calm windows": 28,
+  "turbine years watched": 1.5940375693969122,
+  "false alarms per turbine year": 17.565458015267176
+ },
+ "running": {
+  "threshold": {
+   "announced": 14,
+   "announced while running": 13,
+   "events": {
+    "22": 0.951,
+    "73": 0.828,
+    "0": 0.943,
+    "34": 0.061,
+    "7": 0.167,
+    "27": 0.846,
+    "47": 0.168,
+    "28": 0.166,
+    "44": 0.007,
+    "31": 0.42,
+    "67": 0.09,
+    "91": 0.227,
+    "5": 0.695,
+    "16": 0.199
+   }
+  },
+  "normal": {
+   "announced": 13,
+   "announced while running": 13,
+   "events": {
+    "22": 0.964,
+    "0": 0.07,
+    "7": 0.213,
+    "47": 0.265,
+    "28": 0.229,
+    "66": 0.499,
+    "15": 0.245,
+    "44": 0.02,
+    "49": 0.597,
+    "31": 0.42,
+    "67": 0.408,
+    "35": 0.438,
+    "76": 0.658
+   }
+  },
+  "foundation": {
+   "announced": 10,
+   "announced while running": 9,
+   "events": {
+    "26": 0.76,
+    "47": 0.332,
+    "28": 0.229,
+    "44": 0.02,
+    "49": 0.821,
+    "67": 0.397,
+    "91": 0.008,
+    "5": 0.425,
+    "35": 0.507,
+    "76": 0.658
+   }
+  },
+  "calm hours without power": 0.03656881651310621
+ },
+ "reasons": {
+  "faults": [
+   {
+    "event": 68,
+    "farm": "A",
+    "what": "Transformer failure",
+    "days ahead": null
+   },
+   {
+    "event": 22,
+    "farm": "A",
+    "what": "Hydraulic group",
+    "days ahead": 6.2,
+    "sensors": [
+     "Temperature inside generator in stator windings phase 1",
+     "Temperature in the hub controller"
+    ],
+    "named the part": false
+   },
+   {
+    "event": 72,
+    "farm": "A",
+    "what": "Gearbox failure",
+    "days ahead": null
+   },
+   {
+    "event": 73,
+    "farm": "A",
+    "what": "Hydraulic group",
+    "days ahead": null
+   },
+   {
+    "event": 0,
+    "farm": "A",
+    "what": "Generator bearing failure",
+    "days ahead": 10.0,
+    "sensors": [
+     "Temperature in HV transformer phase L1",
+     "Temperature in HV transformer phase L2",
+     "Temperature in HV transformer phase L3"
+    ],
+    "named the part": false
+   },
+   {
+    "event": 26,
+    "farm": "A",
+    "what": "Hydraulic group",
+    "days ahead": null
+   },
+   {
+    "event": 51,
+    "farm": "A",
+    "what": "Gearbox bearings damaged",
+    "days ahead": null
+   },
+   {
+    "event": 34,
+    "farm": "B",
+    "what": "high temperature in transformer cell",
+    "days ahead": null
+   },
+   {
+    "event": 7,
+    "farm": "B",
+    "what": "high temperature in transformer cell",
+    "days ahead": 11.9,
+    "sensors": [
+     "Transformer cell temperature",
+     "Hub temperature",
+     "Slip ring temperature Generator"
+    ],
+    "named the part": true
+   },
+   {
+    "event": 27,
+    "farm": "B",
+    "what": "Turbine is stopped due to a main bearing damage",
+    "days ahead": null
+   },
+   {
+    "event": 19,
+    "farm": "B",
+    "what": "high temperature in transformer cell",
+    "days ahead": null
+   },
+   {
+    "event": 47,
+    "farm": "C",
+    "what": "Failure due to Rotorbrake and Hydraulic problemes - Hydraulic pump A disabeld, 2h later turbine back in production - Analysis indicates a longer anomaly in temp_hydraulic_oil_tank_1_average until 15.01.2024 which is neither confirmed nor refuted.",
+    "days ahead": 4.1,
+    "sensors": [
+     "Hydraulic oil tank temperature 2",
+     "Temperature of stator winding W2",
+     "Hydraulic oil tank temperature 1"
+    ],
+    "named the part": true
+   },
+   {
+    "event": 4,
+    "farm": "C",
+    "what": "23020 : Axis 3 not ready-to-operate",
+    "days ahead": null
+   },
+   {
+    "event": 18,
+    "farm": "C",
+    "what": "We had some failures (störung 24VAC Versorgung Rotorbremse) on the 16th in the afternoon. From 17th onwards a longer standstill where we don't know the root cause to. ",
+    "days ahead": null
+   },
+   {
+    "event": 28,
+    "farm": "C",
+    "what": "P20_spinner_carbonbrush defekt + P20_Accumulators_hydraulic system",
+    "days ahead": 19.7,
+    "sensors": [
+     "Board temperature",
+     "Rotor bearing temperature 3",
+     "Rotor bearing temperature 2"
+    ],
+    "named the part": false
+   },
+   {
+    "event": 39,
+    "farm": "C",
+    "what": "15004 : Safety chain relay open + 93005 : Gear oil cooler bypass valve",
+    "days ahead": null
+   },
+   {
+    "event": 66,
+    "farm": "C",
+    "what": "Pitchfailure - defect Beckhoffcard, Axis 2, rectified on 23/01 - Anomalie liegt aber länger an als der Fehler, Batterien waren ok",
+    "days ahead": 6.0,
+    "sensors": [
+     "Axis1 Motor temperature KTY84"
+    ],
+    "named the part": true
+   },
+   {
+    "event": 15,
+    "farm": "C",
+    "what": "Randomn small failures regarding pitch resulting in a longer standstill due to a defect pitch encoder (26/02)",
+    "days ahead": 17.6,
+    "sensors": [
+     "Axis 2 Motor temperature PT100",
+     "Axis2 Motor temperature KTY84",
+     "Water temperature flow TT1"
+    ],
+    "named the part": true
+   },
+   {
+    "event": 78,
+    "farm": "C",
+    "what": "P20_Grounding role brake disc + P20_cover-lightning-main-cabinet-hub",
+    "days ahead": null
+   },
+   {
+    "event": 44,
+    "farm": "C",
+    "what": "Valve in water cooling system was left in wrong position after maintenance actions on 05-08-2020",
+    "days ahead": 20.9,
+    "sensors": [
+     "Board temperature",
+     "Oil temperature 2 main transformer"
+    ],
+    "named the part": false
+   },
+   {
+    "event": 49,
+    "farm": "C",
+    "what": "Failure 2023-04-05 03:30 - defective coupling between gear oil pump and motor",
+    "days ahead": 2.1,
+    "sensors": [
+     "Hydraulic oil tank temperature 2",
+     "Hydraulic oil tank temperature 1"
+    ],
+    "named the part": false
+   },
+   {
+    "event": 31,
+    "farm": "C",
+    "what": "Communication and Pitchfailure - slip ring and Beckhoff card",
+    "days ahead": 8.6,
+    "sensors": [
+     "Oil temperature 2 main transformer",
+     "Temperature cooling air exit"
+    ],
+    "named the part": false
+   },
+   {
+    "event": 67,
+    "farm": "C",
+    "what": "Turbine has some issues with overpressure on the main transformer",
+    "days ahead": 53.8,
+    "sensors": [
+     "Electrical cabinet temperature 3/4"
+    ],
+    "named the part": false
+   },
+   {
+    "event": 91,
+    "farm": "C",
+    "what": "23020 : Axis 3 not ready-to-operate",
+    "days ahead": null
+   },
+   {
+    "event": 5,
+    "farm": "C",
+    "what": "WEC in failure - current measurement own consumption",
+    "days ahead": null
+   },
+   {
+    "event": 35,
+    "farm": "C",
+    "what": "Turbine had several short standstills (max 8min) with failure \"Schwingungen Umrichter Drehmomenten Level 1\"",
+    "days ahead": 6.0,
+    "sensors": [
+     "Board temperature",
+     "Rotor bearing temperature 2",
+     "Temperature 1 planetary bearing B2"
+    ]
+   },
+   {
+    "event": 16,
+    "farm": "C",
+    "what": "WEC in failure - hub battery charger defect",
+    "days ahead": 0.4,
+    "sensors": [
+     "Board temperature",
+     "Hydraulic oil tank temperature 2",
+     "Temperature platform TBC200"
+    ],
+    "named the part": false
+   },
+   {
+    "event": 76,
+    "farm": "C",
+    "what": "WEC in failure with pitch battery issues - rewiring",
+    "days ahead": 2.9,
+    "sensors": [
+     "Board temperature",
+     "Temperature platform TBC200",
+     "Air temp. transformer container"
+    ],
+    "named the part": false
+   }
+  ],
+  "with a named part": 13,
+  "part among the three": 4,
+  "expected from any three": 3.77464806177184
+ },
+ "travelling rules": [
+  {
+   "chosen in": "A",
+   "used in": "A",
+   "method": "normal-recent",
+   "counting": "temperature|24|1|hot",
+   "limit": 1.28320349105295,
+   "coverage": 0.1032258662325229,
+   "accuracy": 0.9164812484877395,
+   "reliability": 0.37037037037037035,
+   "earliness": 0.04787692131220516,
+   "care": 0.47088713097811546,
+   "faults": 7,
+   "caught": 2,
+   "caught a day ahead": 2,
+   "median days ahead": 9.663194444444445,
+   "mean days ahead": 9.663194444444445,
+   "false alarms": 3,
+   "calm windows with an alarm": 3,
+   "calm windows": 6,
+   "turbine years watched": 0.29528861510381016,
+   "false alarms per turbine year": 10.159551864013908
+  },
+  {
+   "chosen in": "A",
+   "used in": "B",
+   "method": "normal-recent",
+   "counting": "temperature|24|1|hot",
+   "limit": 1.28320349105295,
+   "coverage": 0.27142640556850545,
+   "accuracy": 0.9366695105981497,
+   "reliability": 0.46875,
+   "earliness": 0.09656671522235023,
+   "care": 0.542016428397431,
+   "faults": 4,
+   "caught": 3,
+   "caught a day ahead": 3,
+   "median days ahead": 21.25,
+   "mean days ahead": 22.958333333333332,
+   "false alarms": 5,
+   "calm windows with an alarm": 4,
+   "calm windows": 6,
+   "turbine years watched": 0.5029660050193931,
+   "false alarms per turbine year": 9.941029711952822
+  },
+  {
+   "chosen in": "A",
+   "used in": "C",
+   "method": "normal-recent",
+   "counting": "temperature|24|1|hot",
+   "limit": 1.28320349105295,
+   "coverage": 0.22159769176843588,
+   "accuracy": 0.8750840735069825,
+   "reliability": 0.5154639175257731,
+   "earliness": 0.15267815772456259,
+   "care": 0.5279815828065473,
+   "faults": 17,
+   "caught": 11,
+   "caught a day ahead": 9,
+   "median days ahead": 8.208333333333334,
+   "mean days ahead": 16.330176767676768,
+   "false alarms": 16,
+   "calm windows with an alarm": 11,
+   "calm windows": 16,
+   "turbine years watched": 0.7957829492737091,
+   "false alarms per turbine year": 20.10598494803488
+  },
+  {
+   "chosen in": "B",
+   "used in": "A",
+   "method": "normal-recent",
+   "counting": "temperature|72|1|both",
+   "limit": 1.0361330746896311,
+   "coverage": 0.2696533855125289,
+   "accuracy": 0.906348002817133,
+   "reliability": 0.6451612903225806,
+   "earliness": 0.20641171885799228,
+   "care": 0.5867844800654736,
+   "faults": 7,
+   "caught": 4,
+   "caught a day ahead": 4,
+   "median days ahead": 10.684027777777779,
+   "mean days ahead": 10.072916666666668,
+   "false alarms": 3,
+   "calm windows with an alarm": 3,
+   "calm windows": 6,
+   "turbine years watched": 0.29528861510381016,
+   "false alarms per turbine year": 10.159551864013908
+  },
+  {
+   "chosen in": "B",
+   "used in": "B",
+   "method": "normal-recent",
+   "counting": "temperature|72|1|both",
+   "limit": 1.0361330746896311,
+   "coverage": 0.24961830450153824,
+   "accuracy": 0.9066521311374588,
+   "reliability": 0.46875,
+   "earliness": 0.20240505371597145,
+   "care": 0.5468155240984854,
+   "faults": 4,
+   "caught": 3,
+   "caught a day ahead": 2,
+   "median days ahead": 22.75,
+   "mean days ahead": 18.097222222222225,
+   "false alarms": 7,
+   "calm windows with an alarm": 4,
+   "calm windows": 6,
+   "turbine years watched": 0.5029660050193931,
+   "false alarms per turbine year": 13.917441596733953
+  },
+  {
+   "chosen in": "B",
+   "used in": "C",
+   "method": "normal-recent",
+   "counting": "temperature|72|1|both",
+   "limit": 1.0361330746896311,
+   "coverage": 0.39643717299621234,
+   "accuracy": 0.7370439071622583,
+   "reliability": 0.5504587155963303,
+   "earliness": 0.3652868919714513,
+   "care": 0.5572541189777022,
+   "faults": 17,
+   "caught": 12,
+   "caught a day ahead": 12,
+   "median days ahead": 11.538194444444445,
+   "mean days ahead": 17.62384259259259,
+   "false alarms": 20,
+   "calm windows with an alarm": 12,
+   "calm windows": 16,
+   "turbine years watched": 0.7957829492737091,
+   "false alarms per turbine year": 25.132481185043602
+  },
+  {
+   "chosen in": "C",
+   "used in": "A",
+   "method": "normal-recent",
+   "counting": "all|72|2|both",
+   "limit": 2.359375388427274,
+   "coverage": 0.09718172983479105,
+   "accuracy": 1.0,
+   "reliability": 0.45454545454545453,
+   "earliness": 0.056849131911774896,
+   "care": 0.5217152632584041,
+   "faults": 7,
+   "caught": 1,
+   "caught a day ahead": 1,
+   "median days ahead": 5.541666666666667,
+   "mean days ahead": 5.541666666666667,
+   "false alarms": 0,
+   "calm windows with an alarm": 0,
+   "calm windows": 6,
+   "turbine years watched": 0.29528861510381016,
+   "false alarms per turbine year": 0.0
+  },
+  {
+   "chosen in": "C",
+   "used in": "B",
+   "method": "normal-recent",
+   "counting": "all|72|2|both",
+   "limit": 2.359375388427274,
+   "coverage": 0.0,
+   "accuracy": 1.0,
+   "reliability": 0.0,
+   "earliness": 0.0,
+   "care": 0.0,
+   "faults": 4,
+   "caught": 0,
+   "caught a day ahead": 0,
+   "median days ahead": NaN,
+   "mean days ahead": NaN,
+   "false alarms": 0,
+   "calm windows with an alarm": 0,
+   "calm windows": 6,
+   "turbine years watched": 0.5029660050193931,
+   "false alarms per turbine year": 0.0
+  },
+  {
+   "chosen in": "C",
+   "used in": "C",
+   "method": "normal-recent",
+   "counting": "all|72|2|both",
+   "limit": 2.359375388427274,
+   "coverage": 0.1294318711552133,
+   "accuracy": 0.9288793127212795,
+   "reliability": 0.5555555555555556,
+   "earliness": 0.13685964731780081,
+   "care": 0.5359211398942257,
+   "faults": 17,
+   "caught": 6,
+   "caught a day ahead": 5,
+   "median days ahead": 11.538194444444445,
+   "mean days ahead": 10.800925925925926,
+   "false alarms": 2,
+   "calm windows with an alarm": 2,
+   "calm windows": 16,
+   "turbine years watched": 0.7957829492737091,
+   "false alarms per turbine year": 2.51324811850436
+  }
+ ],
+ "travelling models": [
+  {
+   "home": "A",
+   "learned in": "B",
+   "how": "own",
+   "error": 2.6095396738785963,
+   "coverage": 0.01668520578420467,
+   "accuracy": 0.9704238328261231,
+   "reliability": 0.21739130434782608,
+   "earliness": 0.007951627435058251,
+   "care": 0.43657516064386703,
+   "faults": 7,
+   "caught": 1,
+   "caught a day ahead": 1,
+   "median days ahead": 9.715277777777779,
+   "mean days ahead": 9.715277777777779,
+   "false alarms": 3,
+   "calm windows with an alarm": 3,
+   "calm windows": 6,
+   "turbine years watched": 0.29528861510381016,
+   "false alarms per turbine year": 10.159551864013908
+  },
+  {
+   "home": "A",
+   "learned in": "B",
+   "how": "travelled",
+   "error": 13.590774248946145,
+   "coverage": 0.015224447652832583,
+   "accuracy": 1.0,
+   "reliability": 0.0,
+   "earliness": 0.003980492597132102,
+   "care": 0.0,
+   "faults": 7,
+   "caught": 0,
+   "caught a day ahead": 0,
+   "median days ahead": NaN,
+   "mean days ahead": NaN,
+   "false alarms": 0,
+   "calm windows with an alarm": 0,
+   "calm windows": 6,
+   "turbine years watched": 0.29528861510381016,
+   "false alarms per turbine year": 0.0
+  },
+  {
+   "home": "A",
+   "learned in": "B",
+   "how": "cold",
+   "error": null,
+   "coverage": 0.11565694349328333,
+   "accuracy": 0.9420922842046605,
+   "reliability": 0.18518518518518517,
+   "earliness": 0.052144582048736246,
+   "care": 0.44743425582730517,
+   "faults": 7,
+   "caught": 1,
+   "caught a day ahead": 1,
+   "median days ahead": 6.208333333333333,
+   "mean days ahead": 6.208333333333333,
+   "false alarms": 6,
+   "calm windows with an alarm": 5,
+   "calm windows": 6,
+   "turbine years watched": 0.29528861510381016,
+   "false alarms per turbine year": 20.319103728027816
+  },
+  {
+   "home": "A",
+   "learned in": "C",
+   "how": "own",
+   "error": 2.677304194523738,
+   "coverage": 0.11452497958364972,
+   "accuracy": 0.9796058647705125,
+   "reliability": 0.3333333333333333,
+   "earliness": 0.0676447697351198,
+   "care": 0.49494296243862557,
+   "faults": 7,
+   "caught": 1,
+   "caught a day ahead": 1,
+   "median days ahead": 6.208333333333333,
+   "mean days ahead": 6.208333333333333,
+   "false alarms": 2,
+   "calm windows with an alarm": 2,
+   "calm windows": 6,
+   "turbine years watched": 0.29528861510381016,
+   "false alarms per turbine year": 6.773034576009272
+  },
+  {
+   "home": "A",
+   "learned in": "C",
+   "how": "travelled",
+   "error": 19.940890556123083,
+   "coverage": 0.01052438912784845,
+   "accuracy": 1.0,
+   "reliability": 0.0,
+   "earliness": 9.90050923989829e-05,
+   "care": 0.0,
+   "faults": 7,
+   "caught": 0,
+   "caught a day ahead": 0,
+   "median days ahead": NaN,
+   "mean days ahead": NaN,
+   "false alarms": 0,
+   "calm windows with an alarm": 0,
+   "calm windows": 6,
+   "turbine years watched": 0.29528861510381016,
+   "false alarms per turbine year": 0.0
+  },
+  {
+   "home": "A",
+   "learned in": "C",
+   "how": "cold",
+   "error": null,
+   "coverage": 0.5812879139941926,
+   "accuracy": 0.6974371789203473,
+   "reliability": 0.5932203389830508,
+   "earliness": 0.38344174446849644,
+   "care": 0.5905648710572869,
+   "faults": 7,
+   "caught": 7,
+   "caught a day ahead": 6,
+   "median days ahead": 8.506944444444445,
+   "mean days ahead": 6.989087301587301,
+   "false alarms": 13,
+   "calm windows with an alarm": 6,
+   "calm windows": 6,
+   "turbine years watched": 0.29528861510381016,
+   "false alarms per turbine year": 44.02472474406027
+  },
+  {
+   "home": "B",
+   "learned in": "A",
+   "how": "own",
+   "error": 2.9452083826065065,
+   "coverage": 0.01446890603722197,
+   "accuracy": 0.9933504303108652,
+   "reliability": 0.4166666666666667,
+   "earliness": 0.003580357609879652,
+   "care": 0.4842833581870997,
+   "faults": 4,
+   "caught": 1,
+   "caught a day ahead": 1,
+   "median days ahead": 34.416666666666664,
+   "mean days ahead": 34.416666666666664,
+   "false alarms": 1,
+   "calm windows with an alarm": 1,
+   "calm windows": 6,
+   "turbine years watched": 0.5029660050193931,
+   "false alarms per turbine year": 1.9882059423905647
+  },
+  {
+   "home": "B",
+   "learned in": "A",
+   "how": "travelled",
+   "error": 11.717398068687961,
+   "coverage": 0.008676538639518741,
+   "accuracy": 0.9959100204498977,
+   "reliability": 0.0,
+   "earliness": 0.00227656466146386,
+   "care": 0.4005546288401556,
+   "faults": 4,
+   "caught": 0,
+   "caught a day ahead": 0,
+   "median days ahead": NaN,
+   "mean days ahead": NaN,
+   "false alarms": 1,
+   "calm windows with an alarm": 1,
+   "calm windows": 6,
+   "turbine years watched": 0.5029660050193931,
+   "false alarms per turbine year": 1.9882059423905647
+  },
+  {
+   "home": "B",
+   "learned in": "A",
+   "how": "cold",
+   "error": null,
+   "coverage": 0.45304600269192663,
+   "accuracy": 0.8870223042349358,
+   "reliability": 0.625,
+   "earliness": 0.17600917638633046,
+   "care": 0.6056199575096258,
+   "faults": 4,
+   "caught": 4,
+   "caught a day ahead": 4,
+   "median days ahead": 20.395833333333336,
+   "mean days ahead": 28.65625,
+   "false alarms": 12,
+   "calm windows with an alarm": 3,
+   "calm windows": 6,
+   "turbine years watched": 0.5029660050193931,
+   "false alarms per turbine year": 23.858471308686774
+  },
+  {
+   "home": "B",
+   "learned in": "C",
+   "how": "own",
+   "error": 2.0881070375442503,
+   "coverage": 0.0035294117647058825,
+   "accuracy": 0.9996687644915535,
+   "reliability": 0.0,
+   "earliness": 0.0006794059896970408,
+   "care": 0.0,
+   "faults": 4,
+   "caught": 0,
+   "caught a day ahead": 0,
+   "median days ahead": NaN,
+   "mean days ahead": NaN,
+   "false alarms": 0,
+   "calm windows with an alarm": 0,
+   "calm windows": 6,
+   "turbine years watched": 0.5029660050193931,
+   "false alarms per turbine year": 0.0
+  },
+  {
+   "home": "B",
+   "learned in": "C",
+   "how": "travelled",
+   "error": 13.445314756077275,
+   "coverage": 0.0,
+   "accuracy": 1.0,
+   "reliability": 0.0,
+   "earliness": 0.0,
+   "care": 0.0,
+   "faults": 4,
+   "caught": 0,
+   "caught a day ahead": 0,
+   "median days ahead": NaN,
+   "mean days ahead": NaN,
+   "false alarms": 0,
+   "calm windows with an alarm": 0,
+   "calm windows": 6,
+   "turbine years watched": 0.5029660050193931,
+   "false alarms per turbine year": 0.0
+  },
+  {
+   "home": "B",
+   "learned in": "C",
+   "how": "cold",
+   "error": null,
+   "coverage": 0.6611258039493464,
+   "accuracy": 0.6723799963403331,
+   "reliability": 0.45454545454545453,
+   "earliness": 0.4546546599970466,
+   "care": 0.5830171822345027,
+   "faults": 4,
+   "caught": 4,
+   "caught a day ahead": 4,
+   "median days ahead": 24.583333333333332,
+   "mean days ahead": 32.197916666666664,
+   "false alarms": 22,
+   "calm windows with an alarm": 6,
+   "calm windows": 6,
+   "turbine years watched": 0.5029660050193931,
+   "false alarms per turbine year": 43.74053073259242
+  },
+  {
+   "home": "C",
+   "learned in": "A",
+   "how": "own",
+   "error": 1.7882778066577334,
+   "coverage": 0.1082384445593717,
+   "accuracy": 0.979383482220459,
+   "reliability": 0.2702702702702703,
+   "earliness": 0.07055692625434709,
+   "care": 0.48156652110498144,
+   "faults": 17,
+   "caught": 3,
+   "caught a day ahead": 3,
+   "median days ahead": 6.458333333333333,
+   "mean days ahead": 10.472222222222223,
+   "false alarms": 4,
+   "calm windows with an alarm": 3,
+   "calm windows": 16,
+   "turbine years watched": 0.7957829492737091,
+   "false alarms per turbine year": 5.02649623700872
+  },
+  {
+   "home": "C",
+   "learned in": "A",
+   "how": "travelled",
+   "error": 17.625190956245696,
+   "coverage": 0.07881081097255516,
+   "accuracy": 1.0,
+   "reliability": 0.5172413793103449,
+   "earliness": 0.057571317339041556,
+   "care": 0.5307247015243883,
+   "faults": 17,
+   "caught": 3,
+   "caught a day ahead": 2,
+   "median days ahead": 3.875,
+   "mean days ahead": 2.800925925925926,
+   "false alarms": 0,
+   "calm windows with an alarm": 0,
+   "calm windows": 16,
+   "turbine years watched": 0.7957829492737091,
+   "false alarms per turbine year": 0.0
+  },
+  {
+   "home": "C",
+   "learned in": "A",
+   "how": "cold",
+   "error": null,
+   "coverage": 0.3897714858558862,
+   "accuracy": 0.7429929801407315,
+   "reliability": 0.52,
+   "earliness": 0.24880466198733522,
+   "care": 0.5289124216249369,
+   "faults": 17,
+   "caught": 14,
+   "caught a day ahead": 11,
+   "median days ahead": 3.9305555555555554,
+   "mean days ahead": 12.815476190476192,
+   "false alarms": 25,
+   "calm windows with an alarm": 14,
+   "calm windows": 16,
+   "turbine years watched": 0.7957829492737091,
+   "false alarms per turbine year": 31.415601481304503
+  },
+  {
+   "home": "C",
+   "learned in": "B",
+   "how": "own",
+   "error": 1.1081591302698308,
+   "coverage": 0.07754543374835372,
+   "accuracy": 0.9940761427621556,
+   "reliability": 0.45454545454545453,
+   "earliness": 0.022929422523455846,
+   "care": 0.508634519268315,
+   "faults": 17,
+   "caught": 3,
+   "caught a day ahead": 3,
+   "median days ahead": 8.583333333333334,
+   "mean days ahead": 11.824074074074074,
+   "false alarms": 1,
+   "calm windows with an alarm": 1,
+   "calm windows": 16,
+   "turbine years watched": 0.7957829492737091,
+   "false alarms per turbine year": 1.25662405925218
+  },
+  {
+   "home": "C",
+   "learned in": "B",
+   "how": "travelled",
+   "error": 11.652464283777906,
+   "coverage": 0.03187694987423881,
+   "accuracy": 0.9960025676937442,
+   "reliability": 0.0,
+   "earliness": 0.004368577518005823,
+   "care": 0.4056501325559466,
+   "faults": 17,
+   "caught": 0,
+   "caught a day ahead": 0,
+   "median days ahead": NaN,
+   "mean days ahead": NaN,
+   "false alarms": 1,
+   "calm windows with an alarm": 1,
+   "calm windows": 16,
+   "turbine years watched": 0.7957829492737091,
+   "false alarms per turbine year": 1.25662405925218
+  },
+  {
+   "home": "C",
+   "learned in": "B",
+   "how": "cold",
+   "error": null,
+   "coverage": 0.13622839443137574,
+   "accuracy": 0.9355090746195149,
+   "reliability": 0.3508771929824561,
+   "earliness": 0.04150100082703691,
+   "care": 0.47992494749597975,
+   "faults": 17,
+   "caught": 5,
+   "caught a day ahead": 5,
+   "median days ahead": 13.680555555555555,
+   "mean days ahead": 20.006944444444446,
+   "false alarms": 13,
+   "calm windows with an alarm": 8,
+   "calm windows": 16,
+   "turbine years watched": 0.7957829492737091,
+   "false alarms per turbine year": 16.33611277027834
+  }
+ ],
+ "ageing": {
+  "turbines": 20,
+  "trainings by the rule": 0.6,
+  "never": {
+   "alarms per turbine year": 19.402342985717084,
+   "months": [
+    {
+     "error": 1.9806744563556928,
+     "inside": 0.8637812258725515
+    },
+    {
+     "error": 2.087903066665013,
+     "inside": 0.845556258291475
+    },
+    {
+     "error": 2.0851742378245044,
+     "inside": 0.841141298323396
+    },
+    {
+     "error": 2.1028829935706246,
+     "inside": 0.8434419013948544
+    },
+    {
+     "error": 2.338718767637454,
+     "inside": 0.8146185405667987
+    },
+    {
+     "error": 2.526861632126483,
+     "inside": 0.8213270593031943
+    }
+   ]
+  },
+  "monthly": {
+   "alarms per turbine year": 17.580023478771277,
+   "months": [
+    {
+     "error": 1.9806744563556928,
+     "inside": 0.8637812258725515
+    },
+    {
+     "error": 1.8717955910810802,
+     "inside": 0.8748269114782377
+    },
+    {
+     "error": 1.7565661698437491,
+     "inside": 0.8799377787620395
+    },
+    {
+     "error": 1.7480295099614103,
+     "inside": 0.8853846686664436
+    },
+    {
+     "error": 1.9506057530304204,
+     "inside": 0.8718389171947875
+    },
+    {
+     "error": 2.1383474547528065,
+     "inside": 0.876312678226315
+    }
+   ]
+  },
+  "ruled": {
+   "alarms per turbine year": 20.367100371747213,
+   "months": [
+    {
+     "error": 1.9806744563556928,
+     "inside": 0.8637812258725515
+    },
+    {
+     "error": 2.054015396889979,
+     "inside": 0.8523710712131679
+    },
+    {
+     "error": 1.9873547270835439,
+     "inside": 0.8570897020989952
+    },
+    {
+     "error": 2.015454662380867,
+     "inside": 0.861449362863979
+    },
+    {
+     "error": 2.2019047753440097,
+     "inside": 0.8354502348072526
+    },
+    {
+     "error": 2.3983831303593113,
+     "inside": 0.8502446139501139
+    }
+   ]
+  },
+  "psi": [
+   {
+    "outside": 3.147222623741941,
+    "wind": 0.5417737946306993
+   },
+   {
+    "outside": 2.821210699310029,
+    "wind": 0.21760616220342072
+   },
+   {
+    "outside": 3.3361062789141678,
+    "wind": 0.47218443324768533
+   },
+   {
+    "outside": 3.155131645639209,
+    "wind": 0.42251233933355103
+   },
+   {
+    "outside": 2.9408281764762902,
+    "wind": 0.42666856596811464
+   },
+   {
+    "outside": 3.6754936766997046,
+    "wind": 0.4850557405669895
+   }
+  ]
+ },
+ "controls": {
+  "normal-recent": {
+   "summary": {
+    "coverage": 0.22621837600654507,
+    "accuracy": 0.9182944669578748,
+    "reliability": 0.546875,
+    "earliness": 0.1285883528295429,
+    "care": 0.5476541325503674,
+    "faults": 28,
+    "caught": 14,
+    "caught a day ahead": 13,
+    "median days ahead": 7.395833333333334,
+    "mean days ahead": 12.166170634920636,
+    "false alarms": 18,
+    "calm windows with an alarm": 13,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 11.292080152671756
+   },
+   "false alarms with the limits of the real model": 18,
+   "error in the healthy year": 1.8531185655122149,
+   "limits": {
+    "A": 1.056640736417011,
+    "B": 1.1025394124533447,
+    "C": 1.1708985922480448
+   }
+  },
+  "normal": {
+   "summary": {
+    "coverage": 0.24628514166330648,
+    "accuracy": 0.9206684988051872,
+    "reliability": 0.5303030303030303,
+    "earliness": 0.14376774645649104,
+    "care": 0.5523385832066404,
+    "faults": 28,
+    "caught": 14,
+    "caught a day ahead": 14,
+    "median days ahead": 12.95486111111111,
+    "mean days ahead": 15.538194444444443,
+    "false alarms": 18,
+    "calm windows with an alarm": 13,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 11.292080152671756
+   },
+   "false alarms with the limits of the real model": 19,
+   "error in the healthy year": 1.9233490377664566,
+   "limits": {
+    "A": 1.056640736417011,
+    "B": 1.1152344387005464,
+    "C": 1.1777345094151697
+   }
+  },
+  "recent-no-wind": {
+   "summary": {
+    "coverage": 0.23296749366764177,
+    "accuracy": 0.933484376373598,
+    "reliability": 0.546875,
+    "earliness": 0.1311422708605184,
+    "care": 0.5555907034550713,
+    "faults": 28,
+    "caught": 14,
+    "caught a day ahead": 13,
+    "median days ahead": 7.395833333333334,
+    "mean days ahead": 11.987599206349207,
+    "false alarms": 15,
+    "calm windows with an alarm": 13,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 9.41006679389313
+   },
+   "false alarms with the limits of the real model": 15,
+   "error in the healthy year": 2.0009974439861966,
+   "limits": {
+    "A": 1.0185548140365304,
+    "B": 1.104492189158587,
+    "C": 1.192383039606142
+   }
+  },
+  "recent-no-load": {
+   "summary": {
+    "coverage": 0.21537218797279253,
+    "accuracy": 0.9111072613089154,
+    "reliability": 0.5,
+    "earliness": 0.11613578339542727,
+    "care": 0.5307444987972101,
+    "faults": 28,
+    "caught": 14,
+    "caught a day ahead": 13,
+    "median days ahead": 11.708333333333334,
+    "mean days ahead": 16.34325396825397,
+    "false alarms": 18,
+    "calm windows with an alarm": 15,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 11.292080152671756
+   },
+   "false alarms with the limits of the real model": 16,
+   "error in the healthy year": 6.008061702885805,
+   "limits": {
+    "A": 0.985840109933178,
+    "B": 1.0185548140365304,
+    "C": 1.1259766629956822
+   }
+  },
+  "recent-random": {
+   "summary": {
+    "coverage": 0.3769355612302114,
+    "accuracy": 0.8669351296338936,
+    "reliability": 0.5792682926829268,
+    "earliness": 0.2224166329335295,
+    "care": 0.5824981492228909,
+    "faults": 28,
+    "caught": 19,
+    "caught a day ahead": 17,
+    "median days ahead": 9.194444444444445,
+    "mean days ahead": 16.881944444444443,
+    "false alarms": 25,
+    "calm windows with an alarm": 17,
+    "calm windows": 28,
+    "turbine years watched": 1.5940375693969122,
+    "false alarms per turbine year": 15.68344465648855
+   },
+   "false alarms with the limits of the real model": 26,
+   "error in the healthy year": 1.3708013525555,
+   "limits": {
+    "A": 1.0888673969222242,
+    "B": 1.1132813548989988,
+    "C": 1.2324221885501176
+   }
+  },
+  "status as input, farm A": {
+   "coverage": 0.7641347298699249,
+   "accuracy": 1.0,
+   "reliability": 1.0,
+   "earliness": 0.9982039347842415,
+   "care": 0.9524677329308332,
+   "faults": 7,
+   "caught": 7,
+   "caught a day ahead": 7,
+   "median days ahead": 9.527777777777779,
+   "mean days ahead": 10.322420634920634,
+   "false alarms": 0,
+   "calm windows with an alarm": 0,
+   "calm windows": 6,
+   "turbine years watched": 0.29528861510381016,
+   "false alarms per turbine year": 0.0
+  }
+ }
+}
