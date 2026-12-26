@@ -83,3 +83,13 @@ def test_the_limit_keeps_the_budget():
     ]
     limit = judge.limit_for(years, 2.0)
     assert judge.load(years, limit) <= 2.0 < judge.load(years, limit * 0.8)
+
+
+def test_a_step_long_ago_is_forgotten_and_a_new_one_is_not():
+    errors = pd.DataFrame({"a": np.zeros(24 * 100)})
+    errors.iloc[24 * 40 :] = 5.0
+    left = models.recent(errors).a
+    assert left.iloc[24 * 41] == 5 and left.iloc[-1] == 0
+    changed = errors.copy()
+    changed.iloc[24 * 60 :] += 1
+    assert models.recent(changed).a.iloc[: 24 * 60].equals(left.iloc[: 24 * 60])

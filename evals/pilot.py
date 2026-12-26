@@ -16,7 +16,7 @@ def main() -> pd.DataFrame:
     methods = sorted(p.name for p in common.CACHE.iterdir() if p.name != "rows")
     for method in methods:
         whole = common.table(method, events[events.farm == "C"].event_id.iloc[0])
-        for name in [c for c in whole if c.count("|") == 3]:
+        for name in [c for c in whole if c.count("|") == 3 and not c.startswith("top")]:
             for budget in BUDGETS:
                 limit = common.limits(method, events, name, budget)
                 result = judge.summary(common.verdicts(method, events, name, limit))

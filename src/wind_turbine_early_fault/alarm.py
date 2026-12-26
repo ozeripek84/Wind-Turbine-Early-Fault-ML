@@ -65,10 +65,12 @@ def alarms(strengths: np.ndarray, limit: float) -> list[int]:
     level, armed, last, raised = 0, True, -SILENCE, []
     with np.errstate(invalid="ignore"):
         step = np.where(np.isnan(strengths), 0, np.where(strengths > limit, 1, -1))
-    for hour, change in enumerate(step):
-        level = min(10 * HOLD, max(0, level + change))
-        if level == 0:
-            armed = True
+    for hour, change in enumerate(step.tolist()):
+        level += change
+        if level <= 0:
+            level, armed = 0, True
+        elif level > 10 * HOLD:
+            level = 10 * HOLD
         if level >= HOLD and armed and hour - last >= SILENCE:
             raised.append(hour)
             armed, last = False, hour

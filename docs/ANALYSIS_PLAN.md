@@ -1,0 +1,83 @@
+# Analysis plan
+
+Written after the pilot on the turbines for choosing and before any method was run on the test turbines.
+`evals/score.py test` refuses to start before `tuned.json` exists.
+
+## Question
+
+How many days ahead can a fault be announced from the ten-minute records of a turbine, and at how many false alarms? Does
+Chronos-3, which was never trained on turbines, beat a model of normal behaviour trained on the turbine itself, and does
+that one beat a plain limit?
+
+## Data and split
+
+CARE to Compare, version 6: 95 events of 36 turbines, 45 lead to a fault. Each event has a year in which the model may
+learn and then a window that is judged. So the past always comes before the future inside an event. Between events there
+is no order in time, because the publisher shifted the dates of each one; therefore whole turbines are kept apart:
+
+- **choosing**: 16 turbines, 17 faults, 22 calm windows (A10, A13, B5, B6, B12, C2, C5, C13, C14, C16, C23, C38, C43, C50, C55, C56)
+- **test**: 20 turbines, 28 faults, 28 calm windows
+
+A10 and B6 were opened while the reader was written and were therefore put on the first side; the rest was drawn with a seed
+from the list of events. The split was in the first commit.
+
+Everything runs on hourly means of the averages. The turbine's status is not an input. In farm A the publisher wrote it from
+the fault logbook, so there it is ignored in the window.
+
+## Methods
+
+1. **Limit**: the temperature itself, or the temperature above the air outside.
+2. **Normal behaviour**: LightGBM says from wind, power, rotor speed and outside temperature (now and as a fading memory)
+   what each sensor should read; or from these and all other sensors. Learned on the healthy year of the same turbine.
+3. **Foundation model**: Chronos-3 (mini or small) reads the last 56 days, or the last 56 healthy days, and says the next day,
+   given that day's weather and load. It is a daily batch, so its verdict counts from midnight on.
+
+All three hand their errors to the same alarm rule (`alarm.py`). Size 1 of a deviation is what 1% of the hours of the healthy
+year reach, always measured on hours that the model had not learned.
+
+## Choice
+
+The limit of the rule is set per farm so that the healthy years of the turbines for choosing raise a given number of alarms per
+turbine year. That uses no fault. The way of counting (12, 24 or 72 hours; one, two or three sensors; hot only or both sides;
+temperatures or all sensors) and the variant of the method are then chosen:
+
+- **quiet**, the main comparison: two alarms per healthy turbine year for every method; most faults announced at least one day
+  ahead, then fewest false alarms, then the CARE score
+- **best score**: any budget, highest CARE score. Only to compare with published results.
+
+## What is measured on the test, once
+
+1. Faults announced at least one day ahead, days ahead, false alarms per turbine year in calm windows, CARE score and its
+   parts. Intervals from 2,000 draws of turbines within farms. Differences are paired: normal behaviour against the limit,
+   Chronos-3 against normal behaviour. A difference whose interval includes zero is "not shown".
+2. Whether the alarms know anything: the labels "fault" and "calm" are exchanged between the events of a farm 5,000 times;
+   and how many faults a blind alarm of the same frequency would have hit, given the length of the windows.
+3. Budgets from 1 to 24 alarms a year with the way of counting kept.
+4. The promise: alarms in calm windows against the budget; share of readings inside the 90% band.
+5. Travelling: the choice and the limits of one farm in another; a trained model of one farm in another
+   (`evals/travel.py`).
+6. Ageing: first six months, then month by month; never, monthly, or when under 80% of the readings lie in the 90% band
+   (`evals/drift.py`).
+7. Reasons: the three sensors that were strongest in most of the 24 hours before the alarm. For faults whose description names
+   a part, is a sensor of that part among them? The words are fixed in `evals/measure.py`; compared with three sensors
+   drawn at random.
+8. Money: see below.
+9. Controls: no wind speed among the inputs; no load at all; a random instead of a blocked split of the healthy year; the
+   status as an input.
+
+## Money, all assumptions
+
+- A turbine has 1.1 major repairs and 0.3 major replacements a year (Carroll, McDonald, McMillan 2016, about 350 offshore
+  turbines). Only these 1.4 can be announced. Minor repairs are left out.
+- A visit for nothing costs 5,000: a boat costs 2,000 to 4,000 pounds a day (Reuters Events 2019), plus the crew. **My
+  assumption.**
+- A fault announced at least a day ahead saves 20,000 over a surprise. **My assumption**, shown for 5,000 to 100,000 as well. For
+  scale: the material of a gearbox replacement costs 230,000 euros on average, of a major repair mostly 1,000 to 5,000 (same
+  paper).
+
+The result is the table of alarm frequency against saving, not one number.
+
+## What the pilot already says
+
+On the turbines for choosing the three-step ladder is flat: at the same budget the limit announces about as many faults as
+the trained model. I expect small differences and wide intervals with 28 faults, and will not change the plan because of it.

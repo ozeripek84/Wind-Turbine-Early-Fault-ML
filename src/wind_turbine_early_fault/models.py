@@ -49,6 +49,13 @@ def threshold(hours: pd.DataFrame, farm: str, over_outside: bool = False) -> pd.
     )
 
 
+def recent(errors: pd.DataFrame, days: int = 28, gap: int = 7) -> pd.DataFrame:
+    """The error against the median of the four weeks that ended a week ago: a season, a new filter
+    or a recalibrated sensor stops to count, and so does a fault that grows for months."""
+    usual = errors.rolling(days * 24, min_periods=days * 8).median().shift(gap * 24)
+    return errors - usual
+
+
 def _boost(inputs: np.ndarray, target: np.ndarray, rows: np.ndarray, params: dict) -> lgb.Booster:
     rows = rows[np.isfinite(target[rows])]
     return lgb.train(

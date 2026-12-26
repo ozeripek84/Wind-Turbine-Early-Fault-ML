@@ -25,6 +25,8 @@ WINDOWS, SENSORS = (12, 24, 72), (1, 2, 3)
 MAKE = {
     "threshold": lambda h, f: models.threshold(h, f),
     "threshold-outside": lambda h, f: models.threshold(h, f, over_outside=True),
+    "threshold-recent": lambda h, f: models.recent(models.threshold(h, f, over_outside=True)),
+    "normal-recent": lambda h, f: models.recent(models.normal(h, f)),
     "normal": lambda h, f: models.normal(h, f),
     "normal-others": lambda h, f: models.normal(h, f, others=True),
     "normal-no-wind": lambda h, f: models.normal(h, f, drop=("wind",)),
