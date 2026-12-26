@@ -27,6 +27,10 @@ jobs:
           path: data
           key: care-${{ hashFiles('src/wind_turbine_early_fault/data.py') }}
           fail-on-cache-miss: true
+      - uses: actions/cache@v6 # the lists of sensors: small, but Zenodo is sometimes away
+        with:
+          path: data/*_feature_description.csv
+          key: sensors-6
       - name: Results of the earlier runs
         run: |
           mkdir -p cache
@@ -35,6 +39,7 @@ jobs:
           done
           du -sh cache/*
       - run: uv sync --locked
+      - run: uv run --no-sync python -c "from wind_turbine_early_fault import data; [data.sensors(f) for f in data.FARMS]"
       - run: uv run --no-sync python $SCRIPT
       - if: always()
         uses: actions/upload-artifact@v7
