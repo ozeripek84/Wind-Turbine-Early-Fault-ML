@@ -2,6 +2,21 @@
 
 An independent portfolio project, not an employer's system or data. Not for operating a turbine.
 
+## Purpose
+
+**The problem.** A wind turbine, above all one at sea, is far away, and a visit costs a boat and a crew. A fault known days ahead
+can be planned for; a false alarm sends the boat for nothing. **The data** is public: ten-minute sensor records of three real
+wind farms, with a list of their faults. **The method:** learn what each sensor reads in a healthy turbine, and ring when it
+stays away from that. A trained model, a ready-made neural network and a plain limit get the same alarm rule and one test on
+turbines kept aside until the end. **What it is for:** to show an early warning from the raw data to its cost, with the
+mistakes that make such systems look better than they are.
+
+**[Walkthrough notebook](walkthrough.ipynb)**: the project as a lesson, step by step: exploring the data, honest splits, scaling, the
+models from KNN to LightGBM, rare faults and why accuracy misleads. Run from top to bottom on GitHub Actions. To open it
+yourself: `uv run --group notebook --with jupyterlab jupyter lab walkthrough.ipynb`.
+
+## In short
+
 How many days ahead can a wind turbine fault be announced from the turbine's own sensors, how many false alarms does that
 cost, and does a ready-made foundation model for time series beat a model that was trained on the turbine itself?
 
@@ -336,8 +351,8 @@ never stops. No setting and no method was changed after the test.
 
 ## Data and licences
 
-[CARE to Compare](https://zenodo.org/records/15846963), version 6, by Christian Gück and Cyriana Roelofs (Fraunhofer IEE), CC BY-SA
-4.0, described in [Data 9(12), 138](https://doi.org/10.3390/data9120138): 36 turbines, farm A onshore in Portugal (from EDP open
+[CARE to Compare](https://zenodo.org/records/15846963), version 6, by Christian Gück and Cyriana Roelofs (Fraunhofer IEE), [CC BY-SA
+4.0](https://creativecommons.org/licenses/by-sa/4.0/), described in [Data 9(12), 138](https://doi.org/10.3390/data9120138): 36 turbines, farm A onshore in Portugal (from EDP open
 data), B and C offshore in Germany. No row of it is in this repository; for the
 second chart there are 32 days of hourly means of one bearing. What is derived from the data is under the same licence,
 **CC BY-SA 4.0**: the charts in `docs/`, the results in `evals/results/` and the model in `web/model.json` (aggregated to hours or
