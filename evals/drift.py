@@ -30,7 +30,7 @@ def main() -> None:
     mine, of = map(int, ask.parse_args().share.split("/"))
     choice = product.tuned()
     rule = alarm.Rule(choice["window"], choice["at least"], hot_only=choice["side"] == "hot")
-    events = split.part("test").sort_values("event_id").groupby("turbine").head(1)
+    events = split.part("test").sort_index().groupby("turbine").head(1)
     folder = common.CACHE / "drift"
     folder.mkdir(parents=True, exist_ok=True)
     for event in sorted(events.event_id)[mine - 1 :: of]:
@@ -42,7 +42,7 @@ def main() -> None:
         targets = list(catalog.machine(farm, "temperature"))
         first = models.normal(hours, farm, targets=targets)
         targets = [t for t in targets if first[t].notna().any()]
-        first, table = first[targets], hours[targets].to_numpy(dtype="float64")
+        first, table = first[targets].astype("float64"), hours[targets].to_numpy(dtype="float64")
         low, high = first[hours.train].quantile(0.05), first[hours.train].quantile(0.95)
         inputs = models.context(hours, farm).to_numpy(dtype="float64")
         known = np.isfinite(inputs).all(axis=1)
