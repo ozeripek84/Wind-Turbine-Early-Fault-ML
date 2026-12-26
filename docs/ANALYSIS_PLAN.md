@@ -57,15 +57,16 @@ temperatures or all sensors) and the variant of the method are then chosen:
 3. Budgets from 1 to 24 alarms a year with the way of counting kept.
 4. The promise: alarms in calm windows against the budget; share of readings inside the 90% band.
 5. Travelling: the choice and the limits of one farm in another; a trained model of one farm in another
-   (`evals/travel.py`), with one limit for its three ways: two alarms per healthy year of the turbine's own model.
+   (`evals/travel.py`), on parts that both farms measure, one sensor being enough, with one limit for its three ways: two
+   alarms per healthy year of the turbine's own model.
 6. Ageing: first six months, then month by month; never, monthly, or when under 80% of the readings lie in the 90% band
    (`evals/drift.py`).
 7. Reasons: the three sensors that were strongest in most of the 24 hours before the alarm. For faults whose description names
    a part, is a sensor of that part among them? The words are fixed in `evals/measure.py`; compared with three sensors
    drawn at random.
 8. Money: see below.
-9. Controls: no wind speed among the inputs; no load at all; a random instead of a blocked split of the healthy year; the
-   status as an input.
+9. Controls on the chosen normal behaviour model: without the comparison with the recent weeks; no wind speed among the
+   inputs; no load at all; a random instead of a blocked split of the healthy year; the status as an input.
 
 ## Money, all assumptions
 
@@ -79,7 +80,16 @@ temperatures or all sensors) and the variant of the method are then chosen:
 
 The result is the table of alarm frequency against saving, not one number.
 
-## What the pilot already says
+## What was chosen (`tuned.json`)
 
-On the turbines for choosing the three-step ladder is flat: at the same budget the limit announces about as many faults as
-the trained model. I expect small differences and wide intervals with 28 faults, and will not change the plan because of it.
+| | quiet: at most five false alarms | announced a day ahead, of 17 | false alarms |
+|---|---|---|---|
+| Limit | temperature above outside, mean of 72 h, one sensor, both sides | 9 | 5 |
+| Normal behaviour | errors against the recent weeks, temperatures, mean of 24 h, two sensors, both sides | 10 | 5 |
+| Chronos-3 | mini, last 56 days, temperatures, mean of 24 h, one sensor, both sides | 10 | 5 |
+
+The three-step ladder is flat already here. I expect small differences and wide intervals with 28 faults, and will not
+change the plan because of it. These counts were the best of many ways of counting on the same few faults, so they are
+too good; the test says by how much.
+
+The browser demonstration is smaller than the chosen method: one bearing, one sensor, against the healthy year only.

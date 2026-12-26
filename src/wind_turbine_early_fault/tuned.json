@@ -1,0 +1,121 @@
+{
+ "most false alarms": 5,
+ "methods": {
+  "threshold": {
+   "method": "threshold-outside",
+   "sensors": "temperature",
+   "window": 72,
+   "at least": 1,
+   "side": "both",
+   "budget": 2,
+   "limits": {
+    "A": 1.281,
+    "B": 1.351,
+    "C": 1.284
+   },
+   "on the turbines for choosing": {
+    "caught": 9.0,
+    "caught a day ahead": 9.0,
+    "false alarms": 5.0,
+    "care": 0.5874
+   }
+  },
+  "normal": {
+   "method": "normal-recent",
+   "sensors": "temperature",
+   "window": 24,
+   "at least": 2,
+   "side": "both",
+   "budget": 8,
+   "limits": {
+    "A": 1.057,
+    "B": 1.103,
+    "C": 1.171
+   },
+   "on the turbines for choosing": {
+    "caught": 12.0,
+    "caught a day ahead": 10.0,
+    "false alarms": 5.0,
+    "care": 0.5938
+   }
+  },
+  "foundation": {
+   "method": "chronos-mini",
+   "sensors": "temperature",
+   "window": 24,
+   "at least": 1,
+   "side": "both",
+   "budget": 1,
+   "limits": {
+    "A": 1.438,
+    "B": 2.055,
+    "C": 1.784
+   },
+   "on the turbines for choosing": {
+    "caught": 11.0,
+    "caught a day ahead": 10.0,
+    "false alarms": 5.0,
+    "care": 0.5784
+   }
+  }
+ },
+ "care": {
+  "threshold": {
+   "method": "threshold-outside",
+   "sensors": "temperature",
+   "window": 72,
+   "at least": 2,
+   "side": "both",
+   "budget": 4,
+   "limits": {
+    "A": 1.035,
+    "B": 1.082,
+    "C": 1.157
+   },
+   "on the turbines for choosing": {
+    "caught": 11.0,
+    "caught a day ahead": 11.0,
+    "false alarms": 8.0,
+    "care": 0.5956
+   }
+  },
+  "normal": {
+   "method": "normal-recent",
+   "sensors": "all",
+   "window": 12,
+   "at least": 1,
+   "side": "both",
+   "budget": 4,
+   "limits": {
+    "A": 1.376,
+    "B": 1.583,
+    "C": 2.543
+   },
+   "on the turbines for choosing": {
+    "caught": 11.0,
+    "caught a day ahead": 11.0,
+    "false alarms": 9.0,
+    "care": 0.6392
+   }
+  },
+  "foundation": {
+   "method": "chronos-mini",
+   "sensors": "temperature",
+   "window": 72,
+   "at least": 1,
+   "side": "both",
+   "budget": 12,
+   "limits": {
+    "A": 1.082,
+    "B": 1.072,
+    "C": 1.113
+   },
+   "on the turbines for choosing": {
+    "caught": 17.0,
+    "caught a day ahead": 15.0,
+    "false alarms": 25.0,
+    "care": 0.6121
+   }
+  }
+ }
+}

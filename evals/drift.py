@@ -72,7 +72,8 @@ def main() -> None:
                 ruled.iloc[month] = again(last, month)
         found = {}
         for how, errors in {"never": first, "monthly": monthly, "ruled": ruled}.items():
-            strengths = alarm.strength(alarm.scale(errors, hours.train.to_numpy(), rule), rule)
+            lasting = models.recent(errors)
+            strengths = alarm.strength(alarm.scale(lasting, hours.train.to_numpy(), rule), rule)
             later = strengths.copy()
             later[:start] = np.nan
             found[how] = {

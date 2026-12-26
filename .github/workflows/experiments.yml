@@ -4,8 +4,9 @@ name: Experiments
 on:
   workflow_dispatch:
     inputs:
-      part: {description: tuning or test, required: true}
-      methods: {description: "Methods of evals/score.py, separated by commas", required: true}
+      task: {description: "score, or without methods: travel, drift", default: score}
+      part: {description: "For score: tuning or test", default: ""}
+      methods: {description: "For score: methods of evals/score.py, separated by commas", default: ""}
       shares: {description: Into how many jobs it is split, default: "4"}
       extra: {description: "More packages: foundation", default: ""}
       events: {description: "Only these events, separated by commas", default: ""}
@@ -33,6 +34,7 @@ jobs:
       matrix:
         share: ${{ fromJSON(needs.shares.outputs.list) }}
     env:
+      TASK: ${{ inputs.task }}
       PART: ${{ inputs.part }}
       METHODS: ${{ inputs.methods }}
       SHARES: ${{ inputs.shares }}
@@ -48,7 +50,7 @@ jobs:
           key: care-${{ hashFiles('src/wind_turbine_early_fault/data.py') }}
           fail-on-cache-miss: true
       - run: uv sync --locked ${EXTRA:+--extra "$EXTRA"}
-      - run: uv run --no-sync python evals/score.py "$PART" "$METHODS" --share "$SHARE/$SHARES" ${EVENTS:+--events "$EVENTS"}
+      - run: uv run --no-sync python "evals/$TASK.py" ${PART:+"$PART"} ${METHODS:+"$METHODS"} --share "$SHARE/$SHARES" ${EVENTS:+--events "$EVENTS"}
         timeout-minutes: 335
       - if: always()
         uses: actions/upload-artifact@v7

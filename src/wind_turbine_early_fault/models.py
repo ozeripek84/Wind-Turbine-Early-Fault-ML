@@ -26,6 +26,7 @@ BOOSTING = {
     "force_row_wise": True,
 }
 ROUNDS = 100
+RECENT = (28 + 7) * 24  # hours of history that `recent` looks at
 DELAY = {"threshold": 1, "normal": 1, "foundation": 24}  # hours until the verdict is known
 
 

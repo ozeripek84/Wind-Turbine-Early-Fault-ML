@@ -11,7 +11,7 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
-from wind_turbine_early_fault import alarm, catalog, product
+from wind_turbine_early_fault import alarm, catalog, models, product
 
 MOST = 24 * 120
 
@@ -42,6 +42,7 @@ def create(folder: Path = product.FOLDER) -> FastAPI:
         return {"status": "ok", "farm": farm, "rule": about["rule"]} | {
             "sensors": {s: catalog.describe(farm, s) for s in ours.boosters},
             "range": about["range"],
+            "hours of history": models.RECENT,
         }
 
     @app.post("/watch")

@@ -326,7 +326,7 @@ def ageing(events: pd.DataFrame) -> dict:
 def controls(choice: dict, tuning: pd.DataFrame, events: pd.DataFrame) -> dict:
     """The chosen way of counting with models that miss something. Each gets its own limits."""
     out, name = {}, name_of(choice)
-    for method in ("normal", "normal-no-wind", "normal-no-load", "normal-random"):
+    for method in (choice["method"], "normal", "recent-no-wind", "recent-no-load", "recent-random"):
         limits = common.limits(method, tuning, name, choice["budget"])
         s = judge.summary(common.verdicts(method, events, name, limits))
         facts = common.facts(method, events)

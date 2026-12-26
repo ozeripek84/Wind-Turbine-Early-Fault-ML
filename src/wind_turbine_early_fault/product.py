@@ -45,7 +45,8 @@ class Watch:
         return pd.DataFrame(out, index=hours.index, columns=list(self.boosters))
 
     def scaled(self, hours: pd.DataFrame) -> pd.DataFrame:
-        errors = hours[list(self.boosters)] - self.expected(hours)
+        """Needs the five weeks before the hours that matter (models.recent)."""
+        errors = models.recent(hours[list(self.boosters)] - self.expected(hours))
         sizes = pd.DataFrame(self.about["sizes"]).T
         return (alarm.smooth(errors, self.rule.window) - sizes["middle"]) / sizes["size"]
 
@@ -75,7 +76,7 @@ class Watch:
 def train(hours: pd.DataFrame, farm: str, choice: dict | None = None) -> Watch:
     choice = choice or tuned()
     healthy = hours[hours.train.astype(bool)]
-    errors = models.normal(healthy, farm, kind=choice["sensors"])
+    errors = models.recent(models.normal(healthy, farm, kind=choice["sensors"]))
     errors = errors.loc[:, errors.notna().any()]
     rule = alarm.Rule(
         window=choice["window"],

@@ -65,7 +65,7 @@ def test_the_service(watch, turbine, tmp_path):
     product.save(watch, tmp_path)
     client = TestClient(service.create(tmp_path))
     assert client.get("/health").json()["sensors"] == {"sensor_14": "about sensor_14"}
-    hours = ask(turbine, 24 * 14)
+    hours = ask(turbine, 24 * 45)  # five weeks of history and the days that matter
     answer = client.post("/watch", json={"hours": hours}).json()
     assert len(answer["alarms"]) == 1 and answer["strength now"] > answer["limit"]
     assert client.post("/watch", json={"hours": hours[:1] + hours[2:]}).status_code == 422

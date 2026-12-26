@@ -3,7 +3,7 @@
 import argparse
 import json
 
-from wind_turbine_early_fault import data, product
+from wind_turbine_early_fault import data, models, product
 
 
 def main() -> None:
@@ -41,7 +41,7 @@ def main() -> None:
         return
     ours = product.load()
     window = hours[~hours.train]
-    before = hours[hours.train].tail(24 * 7)  # the averages start warm
+    before = hours[hours.train].tail(models.RECENT + 24 * 7)  # the averages start warm
     found = [
         a for a in ours.alarms(hours.loc[before.index[0] :]) if a["time"] > str(window.index[0])
     ]

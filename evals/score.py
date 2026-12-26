@@ -29,9 +29,12 @@ MAKE = {
     "normal-recent": lambda h, f: models.recent(models.normal(h, f)),
     "normal": lambda h, f: models.normal(h, f),
     "normal-others": lambda h, f: models.normal(h, f, others=True),
-    "normal-no-wind": lambda h, f: models.normal(h, f, drop=("wind",)),
-    "normal-no-load": lambda h, f: models.normal(h, f, drop=("wind", "power", "speed")),
-    "normal-random": lambda h, f: models.normal(h, f, random_split=True),
+    # controls: the chosen method without something it should need
+    "recent-no-wind": lambda h, f: models.recent(models.normal(h, f, drop=("wind",))),
+    "recent-no-load": lambda h, f: models.recent(
+        models.normal(h, f, drop=("wind", "power", "speed"))
+    ),
+    "recent-random": lambda h, f: models.recent(models.normal(h, f, random_split=True)),
     "chronos-tiny": lambda h, f: models.foundation(h, f, "tiny"),
     "chronos-mini": lambda h, f: models.foundation(h, f, "mini"),
     "chronos-small": lambda h, f: models.foundation(h, f, "small"),

@@ -1,6 +1,8 @@
 """Can a trained model travel? Learned on the turbines for choosing of one farm, used in another.
 
-Only parts that both farms measure (catalog.SHARED). Three ways for every event of the test:
+Only parts that both farms measure (catalog.SHARED), one sensor is enough for a suspicion, and as in
+the chosen method every error is taken against the recent weeks (models.recent). Three ways for
+every event of the test:
   own        trained on the turbine's own healthy year
   travelled  trained in the other farm; the turbine's own year only says how large its errors are
   cold       everything from the other farm, as on the first day of a new turbine
@@ -43,7 +45,10 @@ def learn(farm: str, part: str, rule: alarm.Rule):
         model = models._boost(inputs, target, np.flatnonzero(known & (owner != one)), {})
         errors[held] = target[held] - model.predict(inputs[held])
     slow = pd.concat(
-        [alarm.smooth(pd.DataFrame({"e": errors[who == e]}), rule.window) for e in np.unique(who)]
+        [
+            alarm.smooth(models.recent(pd.DataFrame({"e": errors[who == e]})), rule.window)
+            for e in np.unique(who)
+        ]
     ).e
     middle = slow.median()
     away = slow - middle
@@ -82,14 +87,15 @@ def main() -> None:
                     errors[sensor] = hours[sensor] - guess
                     cold[sensor] = (middle, size)
             errors = pd.DataFrame(errors)
-            slow = alarm.smooth(errors, rule.window)
+            lasting = models.recent(errors)
+            slow = alarm.smooth(lasting, rule.window)
             scaled = {
-                "travelled": alarm.scale(errors, train, rule),
+                "travelled": alarm.scale(lasting, train, rule),
                 "cold": (slow - {s: v[0] for s, v in cold.items()})
                 / {s: v[1] for s, v in cold.items()},
             }
             own = models.normal(hours, home, targets=list(errors))
-            scaled["own"] = alarm.scale(own, train, rule)
+            scaled["own"] = alarm.scale(models.recent(own), train, rule)
             for how, table in scaled.items():
                 out[f"{source}|{how}"] = alarm.strength(table, rule).astype("float32")
             for how, table in {"own": own, "travelled": errors}.items():
