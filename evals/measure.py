@@ -195,6 +195,28 @@ def running(choices: dict[str, dict], events: pd.DataFrame) -> dict:
     return out
 
 
+def from_the_start(choice: dict, events: pd.DataFrame) -> dict:
+    """Not in the plan, added after the test: windows whose first alarm comes in their first two
+    days. The deviation was there before the window, so the days ahead are cut off."""
+    out = {"faults": 0, "calm": 0}
+    for event, about in events.iterrows():
+        series = common._series(choice["method"], event, name_of(choice), False)
+        raised = alarm.alarms(series.to_numpy(), choice["limits"][about.farm])
+        out["faults" if about.fault else "calm"] += int(bool(raised) and raised[0] < 48)
+    return out
+
+
+def never_stops(events: pd.DataFrame) -> dict:
+    """Not in the plan: an alarm that rings when the window opens and never stops counts once."""
+    rows = []
+    for event, about in events.iterrows():
+        hours = pd.date_range(
+            *common.rows(event).time_stamp.agg(["min", "max"]).dt.floor("h"), freq="h"
+        )
+        rows.append(judge.event(pd.Series(9.0, index=hours), 1.0, common.rows(event), about))
+    return judge.summary(pd.DataFrame(rows))
+
+
 # ---------------------------------------------------------------- the other questions
 
 
@@ -411,6 +433,8 @@ def main() -> None:
     m["curve"] = {k: curve(c, tuning, events) for k, c in quiet.items()}
     m["money"] = {k: money(rows) for k, rows in m["curve"].items()}
     m["promise"] = {k: promise(c, tuning, events, tables[k]) for k, c in quiet.items()}
+    m["from the start"] = {k: from_the_start(c, events) for k, c in quiet.items()}
+    m["never stops"] = never_stops(events)
     m["running"] = running(quiet, events)
     m["reasons"] = reasons(quiet["normal"], events, tables["normal"])
     runs = pd.DataFrame(json.loads((common.RESULTS / "pilot.json").read_text())["runs"])
