@@ -76,7 +76,7 @@ def trade(m: dict) -> str:
         parts += [dot(at + 5, 78, color), text(at + 16, 82, name)]
         at += 34 + 7.2 * len(name)
     parts += [line(at, 78, at + 22, 78, SOFT, 1.5, "5 4"), text(at + 28, 82, "alarms at random")]
-    for tick in range(0, faults + 1, 7):
+    for tick in range(0, faults + 1, 5):
         parts += [line(left, y(tick), left + wide, y(tick)),
                   text(left - 10, y(tick) + 4, tick, 12, SOFT, "end")]  # fmt: skip
     for tick in range(0, most + 1, 5):
@@ -139,7 +139,7 @@ def example(m: dict) -> str:
     alarm = e["alarms"][0]["days before"]
     y, grid = panel(112, 150, 220, (0, 50, 100, 150, 200), "°")
     parts = [
-        text(20, 30, f"One fault, {alarm:.0f} days ahead: the alarm did not come from the bearing",
+        text(20, 30, f"An alarm {alarm:.0f} days ahead, on a turbine that had already stopped",
              17, weight=600),
         text(20, 50, "Generator bearing failure of turbine A10, one of the turbines for choosing. "
              "Hourly means.", 12, SOFT),
@@ -159,10 +159,12 @@ def example(m: dict) -> str:
         line(left, z(e["limit"]), left + wide, z(e["limit"]), INK, 1.5, "6 4"),
         text(left + wide + 8, z(e["limit"]) + 4, "limit"),
         *curve(e["strength"], z, BLUE),
-        line(x(alarm), 100, x(alarm), 426, INK, 1.5),
-        text(x(alarm) - 6, 110, f"alarm, {alarm:.1f} days before", 13, anchor="end", weight=600),
-        line(x(0), 100, x(0), 426, INK, 1.5),
-        text(x(0) + 8, 110, "fault", 13, weight=600),
+        line(x(alarm), 98, x(alarm), 262, INK, 1.5),
+        line(x(alarm), 318, x(alarm), 426, INK, 1.5),
+        text(x(alarm) - 6, 108, f"alarm, {alarm:.1f} days before", 13, anchor="end", weight=600),
+        line(x(0), 98, x(0), 262, INK, 1.5),
+        line(x(0), 318, x(0), 426, INK, 1.5),
+        text(x(0) + 8, 108, "fault", 13, weight=600),
     ]  # fmt: skip
     for tick in (30, 25, 20, 15, 10, 5, 0):
         if tick <= longest:

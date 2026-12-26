@@ -56,9 +56,9 @@ temperatures or all sensors) and the variant of the method are then chosen:
    and how many faults a blind alarm of the same frequency would have hit, given the length of the windows.
 3. Budgets from 1 to 24 alarms a year with the way of counting kept.
 4. The promise: alarms in calm windows against the budget; share of readings inside the 90% band.
-5. Travelling: the choice and the limits of one farm in another; a trained model of one farm in another
-   (`evals/travel.py`), on parts that both farms measure, one sensor being enough, with one limit for its three ways: two
-   alarms per healthy year of the turbine's own model.
+5. Travelling: the choice (same rule, the cap as a rate per turbine year) and the limits of one farm in another; a trained
+   model of one farm in another (`evals/travel.py`), on parts that both farms measure, one sensor being enough, with one
+   limit for its three ways: two alarms per healthy year of the turbine's own model.
 6. Ageing: first six months, then month by month; never, monthly, or when under 80% of the readings lie in the 90% band
    (`evals/drift.py`).
 7. Reasons: the three sensors that were strongest in most of the 24 hours before the alarm. For faults whose description names

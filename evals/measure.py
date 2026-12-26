@@ -256,17 +256,20 @@ def promise(choice: dict, tuning: pd.DataFrame, events: pd.DataFrame, table) -> 
     }
 
 
-def travel_rules(tuning: pd.DataFrame, events: pd.DataFrame, runs: pd.DataFrame, budget: int):
-    """The way of counting and the limit chosen in one farm only, used in every farm."""
+def travel_rules(tuning: pd.DataFrame, events: pd.DataFrame, runs: pd.DataFrame, most: float):
+    """The way of counting and the limit chosen in one farm only, used in every farm. The rule of
+    the plan, with its cap as a rate: at most `most` false alarms per turbine year."""
     out = []
     for source in data.FARMS:
         here = tuning[tuning.farm == source]
         rows = []
-        for (method, name), _ in runs.groupby(["method", "name"]):
+        for method, name, budget in runs[["method", "name", "budget"]].itertuples(index=False):
             limit = common.limits(method, here, name, budget)
             s = judge.summary(common.verdicts(method, here, name, limit))
             rows.append({"method": method, "name": name, "limit": limit[source]} | s)
         table = pd.DataFrame(rows)
+        rate = table["false alarms per turbine year"]
+        table = table[rate <= max(most, rate.min())]
         by = ["caught a day ahead", "false alarms", "care"]
         best = table.sort_values(by, ascending=[False, True, False], kind="stable").iloc[0]
         for target in data.FARMS:
@@ -414,7 +417,10 @@ def main() -> None:
     runs = runs[runs.method == quiet["normal"]["method"]]
     runs["name"] = runs.sensors + "|" + runs.window.astype(str) + "|" + runs["at least"].astype(str)
     runs["name"] += "|" + runs.side
-    m["travelling rules"] = travel_rules(tuning, events, runs, quiet["normal"]["budget"])
+    calm = tuning[~tuning.fault]
+    watched = judged(quiet["normal"], calm)["days watched"].sum() / 365.25
+    most = tuned["most false alarms"] / watched
+    m["travelling rules"] = travel_rules(tuning, events, runs, most)
     m["travelling models"] = travel_models(events, quiet["normal"])
     m["ageing"] = ageing(events)
     m["controls"] = controls(quiet["normal"], tuning, events)
