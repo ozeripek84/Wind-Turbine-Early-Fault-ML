@@ -29,7 +29,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 4 # four jobs at most in this account, all runs together
       matrix:
         share: ${{ fromJSON(needs.shares.outputs.list) }}
     env:
