@@ -3,6 +3,8 @@
 uv run python evals/pilot.py            # writes evals/results/pilot.json
 """
 
+import json
+
 import common
 import pandas as pd
 
@@ -12,9 +14,12 @@ BUDGETS = (1, 2, 4, 8, 12, 24)
 
 
 def main() -> pd.DataFrame:
-    events, found = split.part("tuning"), []
+    events, kept = split.part("tuning"), common.RESULTS / "pilot.json"
+    found = json.loads(kept.read_text())["runs"] if kept.exists() else []
     methods = sorted(p.name for p in common.CACHE.iterdir() if p.name != "rows")
     for method in methods:
+        if any(run["method"] == method for run in found):
+            continue  # delete pilot.json to judge everything again
         whole = common.table(method, events[events.farm == "C"].event_id.iloc[0])
         for name in [c for c in whole if c.count("|") == 3 and not c.startswith("top")]:
             for budget in BUDGETS:

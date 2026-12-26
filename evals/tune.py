@@ -1,7 +1,7 @@
-"""Chooses one way of counting per method, from evals/results/pilot.json, by the rule of the plan.
+"""Chooses one way of counting per method, by the rule of the plan (after evals/pilot.py).
 
-quiet  the budget is BUDGET alarms per healthy turbine year for everybody; the choice is the one
-       that announces most faults a day ahead, then fewest false alarms, then the CARE score
+quiet  at most MOST false alarms in the calm windows (about one turbine year); the choice is the
+       one that announces most faults a day ahead, then fewest false alarms, then the CARE score
 care   any budget; the highest CARE score, for the comparison with published results
 
 uv run python evals/tune.py            # writes src/wind_turbine_early_fault/tuned.json
@@ -9,12 +9,12 @@ uv run python evals/tune.py            # writes src/wind_turbine_early_fault/tun
 
 import json
 
-import common
 import pandas as pd
+import pilot
 
 from wind_turbine_early_fault import product
 
-BUDGET = 2
+MOST = 5
 FAMILIES = {
     "threshold": ["threshold", "threshold-outside", "threshold-recent"],
     "normal": ["normal", "normal-others", "normal-recent"],
@@ -35,13 +35,13 @@ def pick(table: pd.DataFrame, by: list[str], up: list[bool]) -> dict:
 
 
 def quiet(table: pd.DataFrame) -> dict:
-    here = table[table.budget == BUDGET]
+    here = table[table["false alarms"] <= MOST]
     return pick(here, ["caught a day ahead", "false alarms", "care"], [False, True, False])
 
 
 def main() -> None:
-    runs = pd.DataFrame(json.loads((common.RESULTS / "pilot.json").read_text())["runs"])
-    chosen = {"budget": BUDGET, "methods": {}, "care": {}}
+    runs = pilot.main()
+    chosen = {"most false alarms": MOST, "methods": {}, "care": {}}
     for family, members in FAMILIES.items():
         table = runs[runs.method.isin(members)]
         chosen["methods"][family] = quiet(table)

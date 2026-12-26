@@ -29,6 +29,7 @@ the fault logbook, so there it is ignored in the window.
 1. **Limit**: the temperature itself, or the temperature above the air outside.
 2. **Normal behaviour**: LightGBM says from wind, power, rotor speed and outside temperature (now and as a fading memory)
    what each sensor should read; or from these and all other sensors. Learned on the healthy year of the same turbine.
+   For 1 and 2 there is a third variant: the error against the median of the four weeks that ended a week ago.
 3. **Foundation model**: Chronos-3 (mini or small) reads the last 56 days, or the last 56 healthy days, and says the next day,
    given that day's weather and load. It is a daily batch, so its verdict counts from midnight on.
 
@@ -38,11 +39,12 @@ year reach, always measured on hours that the model had not learned.
 ## Choice
 
 The limit of the rule is set per farm so that the healthy years of the turbines for choosing raise a given number of alarms per
-turbine year. That uses no fault. The way of counting (12, 24 or 72 hours; one, two or three sensors; hot only or both sides;
+turbine year, the budget (1, 2, 4, 8, 12 or 24). That uses no fault. The way of counting (12, 24 or 72 hours; one, two or three sensors; hot only or both sides;
 temperatures or all sensors) and the variant of the method are then chosen:
 
-- **quiet**, the main comparison: two alarms per healthy turbine year for every method; most faults announced at least one day
-  ahead, then fewest false alarms, then the CARE score
+- **quiet**, the main comparison: at most five false alarms in the 22 calm windows for choosing (1.1 turbine years); among
+  those, most faults announced at least one day ahead, then fewest false alarms, then the CARE score. The cap is on the calm
+  windows and not on the budget, because the pilot showed that the methods keep the budget to different degrees.
 - **best score**: any budget, highest CARE score. Only to compare with published results.
 
 ## What is measured on the test, once
@@ -55,7 +57,7 @@ temperatures or all sensors) and the variant of the method are then chosen:
 3. Budgets from 1 to 24 alarms a year with the way of counting kept.
 4. The promise: alarms in calm windows against the budget; share of readings inside the 90% band.
 5. Travelling: the choice and the limits of one farm in another; a trained model of one farm in another
-   (`evals/travel.py`).
+   (`evals/travel.py`), with one limit for its three ways: two alarms per healthy year of the turbine's own model.
 6. Ageing: first six months, then month by month; never, monthly, or when under 80% of the readings lie in the 90% band
    (`evals/drift.py`).
 7. Reasons: the three sensors that were strongest in most of the 24 hours before the alarm. For faults whose description names
