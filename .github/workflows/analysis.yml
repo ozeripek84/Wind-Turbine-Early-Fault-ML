@@ -1,0 +1,48 @@
+# The quick part: puts the results of earlier runs together and runs one script on them.
+#   gh workflow run analysis.yml -f runs="123 456" -f script=evals/pilot.py
+name: Analysis
+on:
+  workflow_dispatch:
+    inputs:
+      runs: {description: "Runs of experiments.yml whose results are needed", required: true}
+      script: {description: Script and options, required: true}
+permissions:
+  contents: read
+  actions: read
+env:
+  THREADS: 4
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUNS: ${{ inputs.runs }}
+      SCRIPT: ${{ inputs.script }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache/restore@v6
+        with:
+          path: data
+          key: care-${{ hashFiles('src/wind_turbine_early_fault/data.py') }}
+          fail-on-cache-miss: true
+      - name: Results of the earlier runs
+        run: |
+          mkdir -p cache
+          for run in $RUNS; do
+            gh run download "$run" -n scores -D "part-$run" && cp -r "part-$run"/. cache/ && rm -r "part-$run"
+          done
+          du -sh cache/*
+      - run: uv sync --locked
+      - run: uv run --no-sync python $SCRIPT
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results
+          path: |
+            evals/results/
+            docs/
+            web/model.json
+            src/wind_turbine_early_fault/tuned.json
+          retention-days: 30
